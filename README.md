@@ -9,7 +9,8 @@ pour jouer à **la bataille** dans la console avec un jeu de **52 cartes**.
   chaque choix de règle, chaque problème rencontré et la solution apportée.
 - **Registre des corrections :** [`CORRECTIONS.md`](CORRECTIONS.md). Chaque problème trouvé par les tests,
   la correction apportée et le lien du commit pour voir l'avant / après.
-- **Tableau Trello :** *(en cours de création, lien à ajouter)*
+- **Tableau Trello :** https://trello.com/b/MjDXA8bh/projet-bataille-python-poo
+  (les étapes faites et à faire, les blocages et leurs solutions, et les anomalies trouvées par les tests)
 - **Historique Git :** l'onglet *Commits* de ce dépôt montre l'avancement étape par étape.
 
 ## Problèmes repérés et solutions
@@ -73,7 +74,7 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 **Organisation**
 - [x] Dépôt Git et GitHub, avec un commit par étape (ajoutés après la programmation, voir `PROCESSUS.md`)
 - [x] Registre des corrections (`CORRECTIONS.md`), créé avant les tests
-- [ ] Tableau Trello *(en cours)*
+- [x] Tableau Trello (lien en haut de cette page)
 
 **Rendu**
 - [ ] Archive ZIP (conception + fichiers Python + résultats des tests)

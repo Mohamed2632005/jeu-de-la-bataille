@@ -721,6 +721,10 @@ a été enregistré dans Git le 16/12, en plusieurs commits dans l'ordre où il 
 `carte.py`, `joueur.py`, `paquet.py`, `jeu.py`, `main.py`). Les dates de ces commits sont donc celles du 16/12,
 pas celles où le code a vraiment été écrit. À partir des tests, chaque bloc est enregistré au moment où il est fait.
 
+**Le tableau Trello** a été créé à la fin du projet : https://trello.com/b/MjDXA8bh/projet-bataille-python-poo
+Il contient 5 listes (« Fait », « En cours », « À faire », « Blocages et solutions », « Anomalies trouvées par les tests »)
+et 37 cartes. Chaque carte d'étape renvoie vers son commit sur GitHub.
+
 **Ce que ça nous a appris :** il aurait été mieux de créer le dépôt Git et le tableau Trello **dès le début**
 du projet. C'est une amélioration qu'on retient pour les prochains projets.
 
