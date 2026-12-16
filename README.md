@@ -45,6 +45,7 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 
 | Fichier | Contenu |
 |---|---|
+| `conception.md` | document de conception : règles, classes, attributs, méthodes, schéma |
 | `PROCESSUS.md` | journal détaillé du projet (étapes, choix, blocages et solutions) |
 | `CORRECTIONS.md` | registre des corrections faites après les tests (avec liens avant / après) |
 | `carte.py` | classe `Carte` : une couleur et une valeur (1 à 13) |
@@ -63,6 +64,6 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 - [x] Étape 4 : conception orientée objet
 - [x] Étape 5 : programmation (le jeu fonctionne)
 - [x] Étape 6 : 8 tests, tous réussis ; 4 anomalies trouvées et corrigées (voir `CORRECTIONS.md`)
-- [ ] Document de conception (`conception.md`)
+- [x] Document de conception (`conception.md`)
 - [ ] Étape 7 : bilan
 - [ ] Archive ZIP du rendu

@@ -879,6 +879,19 @@ Après les corrections, **les 8 tests passent toujours**.
   (avant / après visible sur GitHub, détails dans `CORRECTIONS.md`).
 - Après chaque correction, on a **relancé tous les tests** pour vérifier qu'on n'avait rien cassé.
 
+## Rédaction du document de conception (16/12/2026)
+
+Le sujet demande un **document de conception** (`conception.md`). On l'a écrit **après les tests**, à partir
+des étapes 2 à 4 de ce journal, pour qu'il décrive **la version finale** du programme, avec les changements
+faits pendant la programmation et les tests.
+
+**Différence entre les deux documents :**
+- `conception.md` décrit **ce qu'est** le programme : règles, classes, attributs, méthodes, schéma ;
+- `PROCESSUS.md` (ce journal) raconte **comment on y est arrivé** : options envisagées, choix, erreurs, corrections.
+
+La dernière partie de `conception.md` résume ce qui a changé par rapport à la conception de départ,
+et pourquoi.
+
 ## Étape 7 : Bilan
 
 *(à compléter à la fin du projet)*
