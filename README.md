@@ -7,6 +7,8 @@ pour jouer à **la bataille** dans la console avec un jeu de **52 cartes**.
 
 - **Journal du processus :** [`PROCESSUS.md`](PROCESSUS.md). C'est le document principal : chaque étape,
   chaque choix de règle, chaque problème rencontré et la solution apportée.
+- **Registre des corrections :** [`CORRECTIONS.md`](CORRECTIONS.md). Chaque problème trouvé par les tests,
+  la correction apportée et le lien du commit pour voir l'avant / après.
 - **Tableau Trello :** *(lien à ajouter)*
 - **Historique Git :** l'onglet *Commits* de ce dépôt montre l'avancement étape par étape.
 
@@ -24,6 +26,7 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 | Fichier | Contenu |
 |---|---|
 | `PROCESSUS.md` | journal détaillé du projet (étapes, choix, blocages et solutions) |
+| `CORRECTIONS.md` | registre des corrections faites après les tests (avec liens avant / après) |
 | `carte.py` | classe `Carte` : une couleur et une valeur (1 à 13) |
 | `joueur.py` | classe `Joueur` : un nom et un tas de cartes |
 | `paquet.py` | classe `Paquet` : création, mélange et distribution des 52 cartes |
