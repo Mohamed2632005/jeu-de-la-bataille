@@ -442,7 +442,8 @@ sans que le programme s'arrête pour demander quelque chose au clavier.
 | `preparer()` | crée le paquet → le mélange → le distribue (choix n°7) |
 | `jouer_tour()` | chaque joueur pose une carte, on compare, on gère les batailles, le gagnant ramasse la table |
 | `partie_terminee()` | renvoie `True` si un des joueurs n'a plus de cartes |
-| `afficher_gagnant()` | annonce le gagnant, ou match nul (choix n°3) |
+| `afficher_gagnant()` | annonce le gagnant, ou match nul (choix n°3) ; affiche aussi les cartes restées sur la table s'il y en a *(ajouté pendant les tests, anomalie n°3)* |
+| `texte_cartes(nombre)` | renvoie « 1 carte » ou « 5 cartes » *(ajoutée pendant les tests, anomalie n°4)* |
 | `lancer()` | la boucle principale : prépare la partie, puis joue les tours un par un en demandant à chaque fois « Entrée pour continuer, q pour arrêter » |
 
 **Déroulement d'un tour (`jouer_tour`) :**
@@ -862,6 +863,21 @@ couvre bien tous les cas.
 1. en cas de match nul, **les cartes de la dernière égalité restent sur la table** (Test1 : 1, Test2 : 1, table : 2).
    Aucune carte n'est perdue (le total fait bien 4), mais l'écran de fin n'en parle pas ;
 2. l'écran de fin affiche **« 1 cartes »**, avec un « s » en trop.
+
+**Décision : on corrige les deux** (anomalies n°3 et n°4 dans `CORRECTIONS.md`, un commit chacune) :
+- l'écran de fin affiche maintenant « Cartes restées sur la table : … » quand il y en a ;
+- une petite méthode `texte_cartes(nombre)` écrit « 1 carte » ou « 5 cartes ».
+
+Après les corrections, **les 8 tests passent toujours**.
+
+### 6.10 Bilan des tests
+
+- **8 tests** (dont 2 pour nos propres règles), **tous réussis** à la fin.
+- **4 anomalies** trouvées grâce aux tests, alors qu'on ne les avait **jamais vues en jouant** :
+  parties sans fin, test illisible (5 099 lignes), cartes restées sur la table non affichées, « 1 cartes ».
+- Chaque anomalie a été **notée avant d'être corrigée**, puis corrigée dans **son propre commit**
+  (avant / après visible sur GitHub, détails dans `CORRECTIONS.md`).
+- Après chaque correction, on a **relancé tous les tests** pour vérifier qu'on n'avait rien cassé.
 
 ## Étape 7 : Bilan
 

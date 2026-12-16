@@ -100,13 +100,20 @@ class Jeu:
             return True
         return False
 
+    # renvoie "1 carte" ou "5 cartes" : singulier pour 0 et 1, comme en français (anomalie n°4)
+    def texte_cartes(self, nombre):
+        if nombre <= 1:
+            return str(nombre) + " carte"
+        else:
+            return str(nombre) + " cartes"
+
     def afficher_gagnant(self):
         nb1 = self.joueur1.nombre_de_cartes()
         nb2 = self.joueur2.nombre_de_cartes()
         print()
         print("===== FIN DE LA PARTIE =====")
-        print(self.joueur1.nom, ":", nb1, "cartes")
-        print(self.joueur2.nom, ":", nb2, "cartes")
+        print(self.joueur1.nom, ":", self.texte_cartes(nb1))
+        print(self.joueur2.nom, ":", self.texte_cartes(nb2))
         # en cas de match nul, les cartes de la dernière égalité restent sur la table (anomalie n°3)
         if len(self.table) > 0:
             print("Cartes restées sur la table :", len(self.table))
@@ -122,8 +129,8 @@ class Jeu:
         print("Les cartes sont distribuées : 26 cartes chacun.")
         while not self.partie_terminee():
             self.jouer_tour()
-            print(self.joueur1.nom, ":", self.joueur1.nombre_de_cartes(), "cartes |",
-                  self.joueur2.nom, ":", self.joueur2.nombre_de_cartes(), "cartes")
+            print(self.joueur1.nom, ":", self.texte_cartes(self.joueur1.nombre_de_cartes()), "|",
+                  self.joueur2.nom, ":", self.texte_cartes(self.joueur2.nombre_de_cartes()))
             if not self.partie_terminee():
                 reponse = input("Entrée pour continuer, q pour arrêter : ")
                 if reponse == "q":

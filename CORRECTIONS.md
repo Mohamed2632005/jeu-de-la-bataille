@@ -72,6 +72,22 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
 - **Ce qu'on a changé :** dans `jeu.py`, `afficher_gagnant()` affiche « Cartes restées sur la table : … »,
   **seulement s'il y en a** (`if len(self.table) > 0`). On n'a pas changé la règle du match nul.
 - **Après correction :** le test 8 A affiche « Cartes restées sur la table : 2 ». Les 8 tests passent toujours.
+- **Commit (avant / après) :** https://github.com/Mohamed2632005/jeu-de-la-bataille/commit/c092632
+
+## Anomalie n°4 : « 1 cartes » au lieu de « 1 carte »
+
+- **Date :** 16/12/2026
+- **Découvert par :** test n°8 (partie A, écran de fin de partie)
+- **Le problème :** l'écran de fin écrivait toujours « cartes » au pluriel, même pour 0 ou 1 carte.
+- **Résultat attendu :** « 1 carte », « 0 carte », « 25 cartes ».
+- **Résultat obtenu (avant correction) :** « Test1 : 1 cartes ».
+- **Pourquoi ça arrivait :** le mot « cartes » était écrit en dur dans les `print`. On ne l'avait jamais remarqué,
+  parce qu'en jouant, on arrête la partie avec beaucoup de cartes de chaque côté.
+- **Ce qu'on a changé :** dans `jeu.py`, une petite méthode `texte_cartes(nombre)` renvoie « 1 carte » ou « 5 cartes »
+  (singulier pour 0 et 1, comme en français). Elle est utilisée dans `afficher_gagnant()` et dans `lancer()`
+  (le compteur affiché après chaque tour). Une méthode plutôt que des `if` partout : la règle est écrite **une seule fois**.
+- **Après correction :** le test 8 A affiche « Test1 : 1 carte ». Une vraie partie affiche toujours « 25 cartes ».
+  Les 8 tests passent toujours.
 - **Commit (avant / après) :** *(lien ajouté juste après le commit)*
 
 <!--
