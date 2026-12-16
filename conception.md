@@ -173,7 +173,7 @@ un jeu sans rien taper au clavier.
 │ cartes : liste   │    │ nom                  │
 ├──────────────────┤    │ cartes : liste       │
 │ melanger()       │    ├──────────────────────┤
-│ distribuer(j1,j2)│───▶│ recevoir_carte()     │
+│ distribuer(j1,j2)│───>│ recevoir_carte()     │
 └────────┬─────────┘    │ jouer_carte()        │
          │ contient 52  │ ramasser()           │
          ▼              │ nombre_de_cartes()   │
