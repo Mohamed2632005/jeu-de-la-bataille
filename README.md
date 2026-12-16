@@ -9,7 +9,7 @@ pour jouer à **la bataille** dans la console avec un jeu de **52 cartes**.
   chaque choix de règle, chaque problème rencontré et la solution apportée.
 - **Registre des corrections :** [`CORRECTIONS.md`](CORRECTIONS.md). Chaque problème trouvé par les tests,
   la correction apportée et le lien du commit pour voir l'avant / après.
-- **Tableau Trello :** *(lien à ajouter)*
+- **Tableau Trello :** *(en cours de création, lien à ajouter)*
 - **Historique Git :** l'onglet *Commits* de ce dépôt montre l'avancement étape par étape.
 
 ## Problèmes repérés et solutions
@@ -58,6 +58,9 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 
 ## Avancement
 
+*Dernière mise à jour : 16/12/2026*
+
+**Projet**
 - [x] Étape 1 : lecture du sujet
 - [x] Étape 2 : règles du jeu et choix à faire
 - [x] Étape 3 : repérage des pièges techniques
@@ -66,4 +69,12 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 - [x] Étape 6 : 8 tests, tous réussis ; 4 anomalies trouvées et corrigées (voir `CORRECTIONS.md`)
 - [x] Document de conception (`conception.md`)
 - [x] Étape 7 : bilan (à la fin de `PROCESSUS.md`)
-- [ ] Archive ZIP du rendu
+
+**Organisation**
+- [x] Dépôt Git et GitHub, avec un commit par étape (ajoutés après la programmation, voir `PROCESSUS.md`)
+- [x] Registre des corrections (`CORRECTIONS.md`), créé avant les tests
+- [ ] Tableau Trello *(en cours)*
+
+**Rendu**
+- [ ] Archive ZIP (conception + fichiers Python + résultats des tests)
+- [ ] Préparer l'oral
