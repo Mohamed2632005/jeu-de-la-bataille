@@ -65,5 +65,5 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 - [x] Étape 5 : programmation (le jeu fonctionne)
 - [x] Étape 6 : 8 tests, tous réussis ; 4 anomalies trouvées et corrigées (voir `CORRECTIONS.md`)
 - [x] Document de conception (`conception.md`)
-- [ ] Étape 7 : bilan
+- [x] Étape 7 : bilan (à la fin de `PROCESSUS.md`)
 - [ ] Archive ZIP du rendu

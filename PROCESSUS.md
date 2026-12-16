@@ -894,9 +894,89 @@ et pourquoi.
 
 ## Étape 7 : Bilan
 
-*(à compléter à la fin du projet)*
+### 7.1 Ce qui a été le plus difficile : prendre du recul sur son propre code
 
-### Ce que j'ai compris sur les tests
+Le code en lui-même était **facile à comprendre**. Le plus difficile, c'était de **trouver les bons bugs et les bons pièges**.
+Une fois qu'un code est fini, on n'arrive pas à avoir de recul dessus : à nos yeux, il est bon et il fonctionne,
+puisqu'on l'a écrit pour ça. On ne voit pas naturellement **où il peut « foirer »**.
+
+C'est pour ça que les étapes de réflexion (les pièges, les cas de figure) et les tests « qui essaient de casser le code »
+ont été si utiles : ils obligent à regarder le code **comme quelqu'un qui cherche la faille**, et pas comme
+quelqu'un qui veut qu'il marche. La preuve : 4 anomalies ont été trouvées par les tests alors que le jeu
+« marchait » quand je jouais.
+
+### 7.2 Ce que j'ai compris
+
+Une grande partie du code a été écrite par l'IA, mais **j'ai tout compris**. On a utilisé un langage que je connais bien
+et on n'a pas codé de façon trop compliquée (c'était une règle fixée dès le départ : rester au niveau débutant).
+Je peux donc expliquer **plus ou moins tout le programme** : le rôle de chaque classe, ce que fait chaque méthode,
+et surtout **pourquoi** elle est écrite comme ça, puisque chaque choix est noté dans ce journal.
+
+### 7.3 Les moments marquants
+
+Pas de moment vraiment marquant, à part peut-être **les fois où j'ai moi-même imaginé des cas de figure**
+où l'application pouvait ne pas fonctionner. Par exemple :
+- « et s'il n'y avait que des batailles à la suite ? » → ça a révélé que les deux joueurs pouvaient tomber
+  à court en même temps (choix n°10) ;
+- il faut toujours mélanger avant de distribuer (choix n°7) ;
+- en jouant, un joueur gagnait si on tapait `q` dès le premier tour (choix n°12).
+
+Ce sont les moments où j'ai eu l'impression de **vraiment réfléchir comme un programmeur**.
+
+### 7.4 Réfléchir avant d'agir : le point le plus important du projet
+
+Pour moi, travailler **bloc par bloc**, et surtout **réfléchir avant de coder**, a été **indispensable**.
+C'est **mille fois plus facile, plus rapide et plus efficace** de se lancer dans la conception et le code
+quand on a déjà pensé à un maximum de choses, plutôt que de se jeter directement dans le code.
+
+**Ce que ça a changé concrètement dans ce projet :**
+- **Avant d'écrire une seule ligne**, on avait lu le sujet (étape 1), fixé les règles de **tous les cas de figure**
+  (étape 2 : choix n°1 à 4), repéré **6 pièges techniques** (étape 3) et décidé des classes et de leurs méthodes (étape 4).
+  Quand on a commencé à coder, on savait déjà **quoi** écrire et **pourquoi** : il ne restait plus qu'à l'écrire.
+- **Les problèmes prévus n'ont pas fait perdre de temps.** Par exemple, on savait dès l'étape 2 qu'un joueur pouvait
+  manquer de cartes pendant une bataille (choix n°2). Quand le plantage `IndexError` est arrivé au bloc 3 de `jeu.py`,
+  ce n'était pas une surprise : la solution était déjà décidée, il suffisait de l'écrire au bloc 4.
+- **Réfléchir avant donne un code plus simple.** Le choix n°9 (« l'adversaire ramasse tout » au lieu d'un attribut
+  `perdant` spécial) a évité un cas particulier à gérer à plusieurs endroits. Ce genre d'idée vient quand on réfléchit
+  au calme, pas quand on corrige un bug dans l'urgence.
+- **Sans réflexion, chaque cas oublié coûte cher** : il faut revenir en arrière et modifier plusieurs morceaux
+  déjà écrits, au risque de casser autre chose. C'est comme construire une maison sans plan : on peut y arriver,
+  mais on passe son temps à démolir des murs.
+
+**Le travail bloc par bloc** va avec : chaque bloc est **petit**, on le comprend, on le vérifie, et seulement ensuite
+on passe au suivant. Quand quelque chose ne marche pas, on sait tout de suite où chercher : dans le dernier bloc.
+
+**Ce que j'en retiens aussi :** même avec beaucoup de réflexion avant, on n'anticipe **pas tout**
+(le choix n°10 a été découvert pendant la programmation, et 4 anomalies pendant les tests). La réflexion
+ne remplace pas les tests, mais elle fait que **les surprises sont rares et faciles à gérer** : on sait déjà
+comment le programme est organisé, donc on sait où et comment corriger.
+
+### 7.5 Comment j'ai utilisé l'IA : « l'IA a été mon stylo »
+
+J'ai utilisé l'IA pour **écrire le code** (conception, programmation et tests), mais d'une façon bien précise :
+- je lui ai demandé **explicitement** de me donner le code **bloc par bloc**, parfois **ligne par ligne** ;
+- pour chaque bloc, je lui ai expliqué **ce que je voulais** : ce que devait faire telle fonction,
+  telle partie du code, et même parfois tout un fichier ;
+- les **décisions** (les 12 choix de règles, l'organisation des classes, quoi corriger après les tests) ont été
+  prises par moi : l'IA proposait des options, je choisissais.
+
+**L'intérêt de travailler comme ça :** même si c'est l'IA qui met en place le code (c'est elle qui place les `if`,
+les boucles…), c'est **moi qui lui ai dit ce que ce bloc devait faire**. Donc je sais **pourquoi** chaque partie existe
+et **ce qu'elle est censée faire**. En gros, **l'IA a été mon stylo** : elle écrit mieux que moi,
+mais **c'est moi qui ai dicté**.
+
+**Et le bloc par bloc, c'est ce qui fait la différence.** Si j'avais demandé tout le programme d'un coup,
+j'aurais su **ce que** le programme fait (puisque c'est moi qui l'ai demandé), mais pas **comment** il le fait.
+En recevant le code bloc par bloc, avec une explication à chaque fois, j'ai compris **ce que fait chaque fonction
+et chaque ligne**, et pas seulement le résultat final. C'est toute la différence entre **avoir un code qui marche**
+et **comprendre son code** : avec l'IA, on finit toujours par avoir un code qui marche ; le vrai travail,
+c'est de le comprendre et de savoir l'expliquer.
+
+*(Pour être transparent : à la fin des tests, j'ai demandé à l'IA de coller elle-même le code dans les fichiers
+et de lancer les tests, pour aller plus vite. Chaque test et chaque correction m'ont quand même été expliqués,
+et c'est moi qui ai décidé de chaque correction.)*
+
+### 7.6 Ce que j'ai compris sur les tests
 
 Au début, je trouvais les tests inutiles, parce qu'ils passaient tous du premier coup : j'avais l'impression
 de vérifier des choses que je savais déjà. Puis j'ai compris que :
@@ -906,3 +986,19 @@ de vérifier des choses que je savais déjà. Puis j'ai compris que :
 - les tests les plus utiles sont ceux qui **essaient de casser le code**, en provoquant des situations
   qu'on ne rencontre presque jamais en jouant. C'est justement le test 5, écrit dans cet esprit, qui a révélé
   **deux anomalies** que je n'avais pas vues en jouant à la main (voir `CORRECTIONS.md`).
+
+### 7.7 Ce que j'améliorerais
+
+**Côté jeu : lui donner de la « dopamine ».**
+Le programme fait ce que le sujet demande, mais en l'état, le jeu **manque de dopamine** : on appuie sur Entrée,
+une carte bat l'autre, et on recommence. Rien ne donne envie de continuer à jouer. Si je refaisais le projet, j'ajouterais :
+- **une interface de statistiques** : nombre de tours, nombre de batailles, plus longue série de victoires,
+  qui a mené le plus longtemps… Voir ses chiffres évoluer, c'est déjà une petite dose de dopamine ;
+- **des fonctionnalités de jeu plus poussées et plus originales**, pour que la partie ne dépende pas que du hasard
+  et qu'il se passe des choses surprenantes (des cartes spéciales, des événements, des récompenses…).
+
+**Côté organisation :** créer le dépôt **Git** et le tableau **Trello dès le début** du projet, et pas seulement
+après la programmation, pour que l'avancement soit visible du premier au dernier jour.
+
+**Limite connue qu'on pourrait corriger :** si on arrête la partie dès le premier tour, un joueur est déclaré gagnant
+avec 27 cartes contre 25 (choix n°12). On pourrait déclarer la partie « abandonnée » sans gagnant.
