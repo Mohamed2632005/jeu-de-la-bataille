@@ -32,6 +32,8 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 | `paquet.py` | classe `Paquet` : création, mélange et distribution des 52 cartes |
 | `jeu.py` | classe `Jeu` : l'arbitre qui fait tourner la partie |
 | `main.py` | point de départ du programme |
+| `tests.py` | les tests (lancer avec `python tests.py`) |
+| `resultats_tests.md` | tableau des tests : résultat attendu / obtenu / OK ? |
 
 ## Avancement
 

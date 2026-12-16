@@ -720,7 +720,37 @@ du projet. C'est une amélioration qu'on retient pour les prochains projets.
 
 ## Étape 6 : Tests
 
-*(à compléter)*
+### 6.1 Quels tests, et pourquoi 8 ?
+
+Le sujet demande 6 tests : génération du paquet, distribution, comparaison de 2 cartes, égalité,
+conservation du nombre total de cartes, détection de fin de partie.
+
+On en a ajouté **2 de plus**, pour vérifier les règles qu'on a **choisies nous-mêmes** :
+- **test 7 :** un joueur n'a pas assez de cartes pour faire la bataille → il perd (choix n°2 et 9) ;
+- **test 8 :** les deux joueurs sont à court en même temps avec autant de cartes → match nul (choix n°10).
+
+**Pourquoi :** ces cas sont rares dans une vraie partie, donc on ne les verrait presque jamais en jouant.
+Le seul moyen d'être sûr que le programme les gère bien, c'est de les **provoquer exprès** dans un test.
+
+### 6.2 Méthode
+
+- Tous les tests sont dans **`tests.py`**. Chaque test est une **fonction** qui affiche le **résultat attendu**
+  et le **résultat obtenu**, puis vérifie avec **`assert`** (si c'est faux, le programme s'arrête avec une erreur :
+  un problème ne peut pas passer inaperçu).
+- Les résultats sont recopiés dans **`resultats_tests.md`**.
+- On écrit les tests **deux par deux**, et chaque bloc est enregistré dans un commit sur GitHub.
+- Si un test révèle un problème : on le note dans **`CORRECTIONS.md`**, on corrige, on relance le test,
+  et la correction part dans un **commit à part**, pour qu'on puisse voir l'avant / après sur GitHub.
+
+### 6.3 Tests 1 et 2 : génération du paquet et distribution
+
+- **Test 1 :** on crée un `Paquet` et on vérifie qu'il contient **52 cartes**. Pour vérifier qu'elles sont
+  **toutes différentes**, on range le nom de chaque carte (`"Dame de cœur"`…) dans une liste, seulement
+  s'il n'y est pas déjà : si on obtient 52 noms, il n'y a aucun doublon.
+- **Test 2 :** on crée deux joueurs de test (`Joueur("Test1")`, sans `input()` grâce au choix n°8),
+  on distribue, et on vérifie : **26 cartes chacun** et **paquet vide**.
+
+**Résultat : les deux tests passent du premier coup.** Aucune correction nécessaire.
 
 ## Étape 7 : Bilan
 
