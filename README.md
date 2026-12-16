@@ -33,7 +33,7 @@ Le détail de chacun est dans le journal (lien dans la dernière colonne).
 | **Anomalie n°1 :** 8 parties sur 10 ne se terminaient jamais (plus de 1000 tours) | **test n°5** | on mélange les cartes ramassées (choix n°4 revu) | [voir](CORRECTIONS.md#anomalie-n1--la-plupart-des-parties-ne-se-terminent-jamais) |
 | **Anomalie n°2 :** le test 5 affichait 5 099 lignes | **test n°5** | attribut `afficher` dans `Jeu` (`False` pour les tests) | [voir](CORRECTIONS.md#anomalie-n2--le-test-5-affiche-plus-de-5-000-lignes) |
 | **Anomalie n°3 :** en cas de match nul, des cartes restaient sur la table sans être affichées | **test n°8** | l'écran de fin affiche les cartes restées sur la table | [voir](CORRECTIONS.md#anomalie-n3--en-cas-de-match-nul-des-cartes-restent-sur-la-table-sans-être-affichées) |
-| **Anomalie n°4 :** l'écran affichait « 1 cartes » | **test n°8** | méthode `texte_cartes()` (« 1 carte », « 5 cartes ») | [voir](CORRECTIONS.md#anomalie-n4---1-cartes--au-lieu-de--1-carte) |
+| **Anomalie n°4 :** l'écran affichait « 1 cartes » | **test n°8** | méthode `texte_cartes()` (« 1 carte », « 5 cartes ») | [voir](CORRECTIONS.md#anomalie-n4---1-cartes--au-lieu-de--1-carte-) |
 
 Pour chaque anomalie trouvée par les tests, [`CORRECTIONS.md`](CORRECTIONS.md) donne le détail
 et le lien du commit qui montre l'avant / après.
