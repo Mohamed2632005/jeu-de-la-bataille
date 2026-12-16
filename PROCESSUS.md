@@ -1,0 +1,727 @@
+# Journal du processus : création du jeu de la Bataille
+
+Ce document raconte **comment** le projet a été construit, étape par étape :
+ce qu'on a fait, dans quel ordre, pourquoi, et les choix qu'on a dû faire.
+
+---
+
+## Étape 1 : Lecture et compréhension du sujet
+
+Avant d'écrire la moindre ligne de code, j'ai lu le sujet pour séparer :
+
+**Ce qui est imposé :**
+- un jeu de **52 cartes**, chaque carte ayant une **couleur** (cœur, carreau, trèfle, pique) et une **valeur** (de 1 à 13) ;
+- le jeu de **la bataille**, entre **deux joueurs** ;
+- utiliser la **programmation orientée objet** (des classes) ;
+- jouer dans la **console** (pas d'interface graphique) ;
+- rendre : un document de conception, les fichiers Python et les résultats des tests.
+
+**Ce qui est libre :**
+- l'organisation du programme (combien de classes, quels fichiers) ;
+- certaines règles précises du jeu, que le sujet ne détaille pas → **il faut les choisir nous-mêmes** (voir étape 2).
+
+**Ce que le programme doit savoir faire :**
+générer le paquet → le mélanger → distribuer → jouer un tour → gérer l'égalité → enchaîner les tours → trouver le gagnant.
+
+---
+
+## Étape 2 : Réflexion sur les règles du jeu
+
+### 2.1 Les règles de base de la bataille
+
+1. On mélange les 52 cartes et on les distribue : **26 cartes chacun**.
+2. À chaque tour, les deux joueurs retournent la carte du dessus de leur paquet.
+3. **La carte la plus forte gagne** : son joueur ramasse les deux cartes et les met **sous** son paquet.
+4. Si les deux cartes ont **la même valeur**, c'est **la bataille** : chaque joueur pose une carte
+   face cachée, puis une carte face visible. La plus forte des cartes visibles remporte **toutes**
+   les cartes posées sur la table. Si c'est encore égal, on recommence.
+5. La partie se termine quand un joueur **n'a plus de cartes** : l'autre a gagné.
+
+### 2.2 Les valeurs des cartes
+
+| Carte  | Valeur |
+|--------|--------|
+| As     | 1      |
+| 2 à 10 | leur numéro |
+| Valet  | 11     |
+| Dame   | 12     |
+| Roi    | 13     |
+
+La **couleur** ne compte pas pour savoir qui gagne : seule la valeur compte.
+
+### 2.3 Discussion des règles à appliquer dans les différents cas de figure
+
+**Ce qu'on fait dans cette partie, et pourquoi :**
+
+Avant de coder, on a pris le temps de **discuter et de fixer les règles de base** que notre programme
+va appliquer dans **tous les cas de figure** qui peuvent arriver pendant une partie.
+
+C'est une étape importante, pour trois raisons :
+- **le sujet ne précise pas tout** : certaines situations ne sont pas expliquées, donc c'est à nous de décider ;
+- **un ordinateur ne sait pas improviser** : quand deux humains jouent et tombent sur un cas bizarre,
+  ils se mettent d'accord sur le moment. Un programme, lui, doit savoir **à l'avance** quoi faire dans chaque situation,
+  sinon il fait n'importe quoi ou il **plante** ;
+- **décider avant de coder évite de tout réécrire après** : si on découvre un cas oublié en plein milieu
+  du code, il faut souvent modifier plusieurs morceaux déjà écrits.
+
+Pour chaque cas, on a suivi la même méthode :
+1. identifier **le problème** (la situation qui pose question) ;
+2. lister **les options possibles** ;
+3. prendre **une décision** ;
+4. expliquer **pourquoi** on a choisi cette option.
+
+Les décisions sont présentées ci-dessous, une par une.
+
+### 2.4 Choix n°1 : la valeur de l'As
+
+**Le problème :** dans la vraie bataille, l'As est la carte **la plus forte**. Mais le sujet dit
+que les valeurs vont **de 1 à 13**, donc l'As vaudrait 1, ce qui en fait la carte **la plus faible**.
+
+**Les deux options envisagées :**
+- **Option A :** l'As vaut 1, c'est la carte la plus faible (on suit le sujet à la lettre).
+- **Option B :** l'As est la plus forte (vraie règle, mais il faut un cas spécial dans le code).
+
+**Décision : option A, l'As vaut 1.**
+
+**Pourquoi :**
+- ça respecte exactement le sujet (valeurs de 1 à 13) ;
+- le code reste simple : pour comparer deux cartes, il suffit de comparer deux nombres avec `>` ;
+- pas de cas spécial à gérer, donc moins de risques de bug.
+
+### 2.5 Choix n°2 : un joueur n'a plus assez de cartes pendant une bataille
+
+**Le problème :** pour faire une bataille, chaque joueur doit poser **2 cartes** (une face cachée,
+une face visible). Que se passe-t-il s'il y a égalité alors qu'un joueur n'a plus que 0 ou 1 carte ?
+Si on ne prévoit rien, le programme va essayer de prendre une carte dans un paquet vide, et **il va planter**.
+
+**Les deux options envisagées :**
+- **Option A :** le joueur qui n'a pas assez de cartes pour faire la bataille **perd la partie**.
+- **Option B :** il joue avec les cartes qui lui restent (par exemple, sa dernière carte sert directement de carte visible).
+
+**Décision : option A, il perd la partie.**
+
+**Pourquoi :**
+- c'est simple à coder : avant chaque bataille, on vérifie juste que chaque joueur a **au moins 2 cartes** ;
+- la règle est claire et facile à expliquer ;
+- l'option B demande de gérer plusieurs petits cas différents, donc plus de risques d'erreurs.
+
+### 2.6 Choix n°3 : une partie qui ne se termine jamais
+
+**Le problème :** la bataille est un jeu de pur hasard, personne ne fait de choix. Les cartes peuvent
+passer d'un joueur à l'autre puis revenir, encore et encore, sans que personne n'arrive jamais à 0 carte.
+Exemple simplifié avec 2 cartes chacun :
+
+```
+Joueur 1 : [5, 9]      Joueur 2 : [7, 3]
+Tour 1 : 5 contre 7 → J2 gagne     J1 : [9]        J2 : [3, 7, 5]
+Tour 2 : 9 contre 3 → J1 gagne     J1 : [9, 3]     J2 : [7, 5]
+Tour 3 : 9 contre 7 → J1 gagne     J1 : [3, 9, 7]  J2 : [5]
+Tour 4 : 3 contre 5 → J2 gagne     J1 : [9, 7]     J2 : [5, 3]
+...
+```
+
+Notre programme répète les tours dans une boucle (« tant que les deux joueurs ont des cartes, on joue »).
+Si la partie ne se termine jamais, **la boucle tourne à l'infini** et le programme ne s'arrête plus.
+
+**Les options envisagées :**
+- **Option A :** fixer un **nombre maximum de tours** (par exemple 1000). Arrivé là, on arrête automatiquement.
+- **Option B :** ne rien prévoir, et l'utilisateur arrête le programme de force (Ctrl+C). Pas propre.
+- **Option C :** laisser **les joueurs décider** : à chaque tour, ils peuvent continuer ou **abandonner / arrêter la partie**.
+
+**Décision : option C, les joueurs peuvent arrêter la partie quand ils veulent.**
+
+Après chaque tour, le programme demande :
+« Appuyez sur Entrée pour jouer le tour suivant, ou tapez q pour arrêter la partie. »
+
+**Pourquoi :**
+- une limite fixe comme 1000 tours est **arbitraire** : pourquoi 1000 et pas 500 ou 5000 ?
+  Ce sont plutôt les joueurs qui savent quand ils en ont assez ;
+- ça règle le problème de la partie infinie : la boucle s'arrête soit quand un joueur n'a plus de cartes,
+  soit quand les joueurs décident d'arrêter ;
+- ça permet aussi de **suivre la partie tour par tour** dans la console, comme le demande le sujet ;
+- c'est simple à coder avec `input()`.
+
+**Inconvénient accepté :** une partie peut durer plusieurs centaines de tours, donc il faut appuyer
+souvent sur Entrée. Mais les joueurs peuvent arrêter à tout moment.
+
+**Qui gagne si on arrête la partie ?** Le joueur qui a **le plus de cartes** à ce moment-là.
+S'ils en ont autant, c'est **match nul**.
+
+**Résumé : la partie peut donc se terminer de 3 façons :**
+1. un joueur n'a plus de cartes → l'autre gagne (fin normale) ;
+2. un joueur n'a pas assez de cartes pour faire une bataille → il perd (choix n°2) ;
+3. les joueurs arrêtent la partie → celui qui a le plus de cartes gagne, ou match nul (choix n°3).
+
+### 2.7 Choix n°4 : l'ordre des cartes ramassées
+
+**Le problème :** quand un joueur gagne un tour, il met les cartes gagnées **sous** son paquet.
+Mais dans quel ordre ? Ça paraît un détail, mais l'ordre des cartes sous le paquet
+change toute la suite de la partie.
+
+**Les deux options envisagées :**
+- **Option A :** toujours **le même ordre** : d'abord la carte du joueur 1, puis celle du joueur 2.
+  Pour une bataille, toutes les cartes de la table dans l'ordre où elles ont été posées.
+- **Option B :** **mélanger** les cartes gagnées (avec `random.shuffle`) avant de les mettre sous le paquet.
+
+**Au départ, on préférait l'option B**, parce qu'elle rend le jeu **plus aléatoire et plus intéressant** :
+l'ordre change à chaque fois, et les parties qui tournent en boucle deviennent beaucoup plus rares.
+
+**Décision finale : option A, toujours le même ordre.**
+
+**Pourquoi on a changé d'avis :**
+- on a choisi cette option **pour rendre les tests plus simples** : avec un ordre fixe, le résultat est **prévisible**.
+  Si on prépare une situation de départ (des cartes choisies à la main), on peut savoir **à l'avance**
+  ce que doit contenir le paquet de chaque joueur après un tour, puis vérifier que le programme donne bien ce résultat ;
+- avec l'option B, le résultat change à chaque exécution, donc impossible d'écrire « résultat attendu » précisément ;
+- le hasard est déjà présent dans le jeu grâce au **mélange du paquet au début de la partie**.
+
+**Amélioration possible plus tard :** passer à l'option B une fois que tout est testé et validé
+(ça ne demanderait qu'une ligne de code en plus).
+
+---
+
+## Étape 3 : Repérage des pièges techniques
+
+**Ce qu'on fait dans cette partie, et pourquoi :**
+
+À l'étape 2, on a réglé les pièges **de règles** (ce que le jeu doit faire dans chaque situation).
+Ici, on cherche les pièges **techniques** : les endroits où le **code** peut se tromper
+même si les règles sont claires. Les repérer **avant** de coder permet de faire attention
+au bon moment, et de savoir quoi vérifier pendant les tests (étape 6).
+
+### Piège n°1 : une carte jouée doit être retirée du paquet
+
+Quand un joueur pose une carte, il faut la **retirer** de son paquet, pas juste la regarder.
+Sinon, elle reste dans son paquet **et** elle est gagnée par un joueur : elle est en double.
+→ On utilisera une méthode qui **enlève** la carte de la liste et la renvoie (`pop`).
+
+### Piège n°2 : le nombre total de cartes doit toujours être 52
+
+À tout moment : cartes du joueur 1 + cartes du joueur 2 + cartes sur la table = **52**.
+Si ce n'est pas le cas, une carte a été perdue ou dupliquée quelque part.
+→ Ce sera un de nos tests principaux (« conservation du nombre total de cartes »).
+
+### Piège n°3 : où est « le dessus du paquet » ?
+
+Un paquet de cartes sera une **liste Python**. Il faut décider une fois pour toutes
+quel bout de la liste est le dessus, et s'y tenir partout dans le code.
+
+**Décision : le dessus du paquet, c'est la fin de la liste.**
+
+Conséquences :
+- pour **poser** la carte du dessus, on prend le dernier élément : `paquet.pop()` ;
+- pour mettre des cartes **sous** le paquet (cartes gagnées), on les ajoute **au début** de la liste : `paquet.insert(0, carte)`.
+
+Il faudra faire attention : comme on ajoute au début, chaque nouvelle carte ajoutée passe **en dessous**
+de la précédente. Il faudra donc bien vérifier que l'ordre obtenu correspond à notre choix n°4.
+
+### Piège n°4 : plusieurs batailles d'affilée
+
+Après une égalité, la bataille peut donner **une nouvelle égalité**, puis encore une autre…
+Les cartes posées doivent donc **s'accumuler sur la table** jusqu'à ce qu'un joueur gagne,
+et le gagnant ramasse **tout**. Il faut aussi revérifier à chaque nouvelle bataille
+que les joueurs ont encore assez de cartes (choix n°2).
+
+### Piège n°5 : on compare la valeur, pas la couleur
+
+Un 7 de cœur contre un 7 de pique, c'est **une égalité**. La couleur ne sert qu'à afficher la carte.
+→ Lors de la comparaison, on n'utilise que l'attribut `valeur`.
+
+### Piège n°6 : le paquet doit contenir 52 cartes toutes différentes
+
+4 couleurs × 13 valeurs = 52 cartes, **sans doublon et sans oubli**.
+→ On créera le paquet avec deux boucles (une pour les couleurs, une pour les valeurs),
+et on le vérifiera dans les tests (« génération du paquet de cartes »).
+
+## Étape 4 : Conception orientée objet
+
+### 4.1 Trouver les objets du jeu
+
+**Méthode utilisée :** on s'est imaginé une vraie partie de bataille, à une table,
+et on a listé tout ce qu'on manipule. Ma première liste était :
+« les cartes, les cartes par joueur, les cartes jouées, les couleurs, les valeurs de 1 à 13 ».
+
+**Ce qu'on a appris :** tout ne devient pas une classe. Il faut faire la différence entre :
+- un **objet**, qui existe tout seul → il devient une **classe** ;
+- une **information** qui sert à décrire un objet → elle devient un **attribut** de cette classe.
+
+Question qu'on s'est posée pour chaque élément :
+**« Est-ce que cette chose existe toute seule, ou est-ce qu'elle décrit autre chose ? »**
+
+| Élément de ma liste | Objet ou information ? | Ce que ça devient |
+|---|---|---|
+| les cartes | objet (on peut la tenir dans la main) | **classe `Carte`** |
+| les couleurs | information qui décrit une carte | attribut `couleur` de `Carte` |
+| les valeurs de 1 à 13 | information qui décrit une carte | attribut `valeur` de `Carte` |
+| les cartes par joueur | c'est surtout le **joueur** qui a des cartes | **classe `Joueur`**, avec une liste de cartes |
+| les cartes jouées | simplement des cartes posées sur la table | une **liste `table`** (pas besoin de classe, elle ne fait rien de spécial) |
+
+**Ce qui manquait dans ma liste :**
+- **le paquet de 52 cartes** du début : on le crée, on le mélange, on le distribue.
+  Ça fait 3 actions, donc il mérite sa propre **classe `Paquet`** ;
+- **la partie elle-même** : il faut un « arbitre » qui fait jouer les tours, compare les cartes,
+  gère les batailles, demande si on continue et annonce le gagnant → **classe `Jeu`**.
+
+### 4.2 Les 4 classes retenues et leurs liens
+
+```
+Jeu  (l'arbitre, il fait tourner la partie)
+ ├── utilise un Paquet  (crée, mélange, distribue les 52 cartes)
+ ├── a 2 Joueurs        (chacun a sa liste de cartes)
+ └── a une table        (liste des cartes posées pendant le tour)
+
+Carte  (une couleur + une valeur), utilisée par toutes les autres classes
+```
+
+### 4.3 Détail de chaque classe
+
+#### Classe `Carte`
+
+**Rôle :** représenter une seule carte du jeu.
+
+**Attributs (ce qu'une carte a) :**
+
+| Attribut | Type | Exemple | Explication |
+|---|---|---|---|
+| `couleur` | texte | `"cœur"` | une des 4 couleurs : cœur, carreau, trèfle, pique |
+| `valeur` | nombre entier | `12` | de 1 (As) à 13 (Roi) |
+
+Une carte ne sait pas à qui elle appartient ni si elle est sur la table : ce n'est pas son rôle.
+
+**Méthodes (ce qu'une carte fait) :**
+
+| Méthode | Ce qu'elle fait | Exemple |
+|---|---|---|
+| afficher la carte (`__str__`) | renvoie le nom de la carte en texte lisible | `Dame de cœur` |
+| `est_plus_forte_que(autre_carte)` | renvoie `True` si cette carte a une valeur plus grande que l'autre, sinon `False` | 12 contre 7 → `True` |
+
+Pour l'affichage : 1 → `As`, 2 à 10 → le numéro, 11 → `Valet`, 12 → `Dame`, 13 → `Roi`.
+
+**Choix n°5 : qui compare deux cartes ?**
+
+- **Option A :** c'est la classe `Jeu` qui compare elle-même les deux valeurs.
+- **Option B :** c'est la carte qui sait se comparer à une autre, grâce à la méthode `est_plus_forte_que`.
+
+**Décision : option B.**
+
+**Pourquoi :**
+- c'est plus dans l'esprit de la **programmation orientée objet** : chaque objet s'occupe de ce qui le concerne,
+  et comparer des cartes, ça concerne les cartes ;
+- ça rend **le test de comparaison très simple** : on crée deux cartes et on appelle la méthode,
+  sans avoir besoin de lancer une partie ;
+- ça ne demande que deux lignes de code en plus.
+
+**Comment le `Jeu` saura qui gagne un tour** (avec la carte `c1` du joueur 1 et la carte `c2` du joueur 2) :
+- si `c1` est plus forte que `c2` → le joueur 1 gagne ;
+- sinon, si `c2` est plus forte que `c1` → le joueur 2 gagne ;
+- sinon → aucune n'est plus forte que l'autre, donc **égalité** → bataille.
+
+#### Classe `Paquet`
+
+**Rôle :** représenter le paquet de 52 cartes du début de la partie.
+
+**Attributs :**
+
+| Attribut | Type | Explication |
+|---|---|---|
+| `cartes` | liste d'objets `Carte` | les cartes du paquet |
+
+**Méthodes :**
+
+| Méthode | Ce qu'elle fait |
+|---|---|
+| création (`__init__`) | fabrique directement les 52 cartes, avec deux boucles : pour chaque couleur, pour chaque valeur de 1 à 13, on crée une `Carte` |
+| `melanger()` | mélange la liste des cartes avec `random.shuffle` |
+| `distribuer(joueur1, joueur2)` | donne les cartes aux deux joueurs, une chacun à tour de rôle, jusqu'à ce que le paquet soit vide |
+
+**Pourquoi le paquet se remplit dès sa création :** un paquet vide ne sert à rien dans notre jeu.
+Comme ça, on ne peut pas oublier de le remplir.
+
+**Choix n°6 : comment distribuer les cartes ?**
+
+- **Option A :** une carte chacun à tour de rôle, comme dans la vraie vie (boucle `while` + `pop()`).
+- **Option B :** couper le paquet en deux (26 premières cartes au joueur 1, 26 autres au joueur 2),
+  avec le découpage de liste `cartes[:26]`.
+
+**Décision : option A, une carte chacun à tour de rôle.**
+
+**Pourquoi :** c'est comme dans la vraie vie, et ça n'utilise que des notions qu'on connaît déjà
+(`while`, `pop`, `append`). Le découpage de liste est une notion nouvelle pour moi.
+
+**Choix n°7 : qui s'occupe de mélanger avant la distribution ?**
+
+On a fait remarquer qu'**il faut toujours mélanger avant de distribuer**, sinon la partie serait
+toujours la même. La question était donc : qui s'en occupe ?
+
+- **Option A :** deux méthodes séparées, `melanger()` puis `distribuer()`, que le `Jeu` appelle dans le bon ordre.
+- **Option B :** `distribuer()` mélange toute seule avant de donner les cartes.
+
+**Décision : option A, deux méthodes séparées.**
+
+**Pourquoi :**
+- le sujet présente bien « mélanger » et « distribuer » comme **deux étapes différentes** ;
+- **pour les tests** : si on distribue un paquet **non mélangé**, on sait exactement quelles cartes
+  chaque joueur doit recevoir, donc on peut écrire un résultat attendu précis ;
+- c'est le `Jeu` qui garantit l'ordre au début de la partie : **créer le paquet → mélanger → distribuer**.
+
+#### Classe `Joueur`
+
+**Rôle :** représenter un des deux joueurs et son tas de cartes.
+
+**Attributs :**
+
+| Attribut | Type | Exemple | Explication |
+|---|---|---|---|
+| `nom` | texte | `"Mohamed"` | pour savoir qui joue dans l'affichage |
+| `cartes` | liste d'objets `Carte` | | son tas de cartes ; **le dessus = la fin de la liste** (piège n°3) |
+
+**Méthodes :**
+
+| Méthode | Ce qu'elle fait | En code |
+|---|---|---|
+| `recevoir_carte(carte)` | ajoute une carte à son tas pendant la distribution | `append` |
+| `jouer_carte()` | **retire** la carte du dessus de son tas et la renvoie (piège n°1) | `pop()` |
+| `ramasser(cartes_gagnees)` | met les cartes gagnées **sous** son tas | `insert(0, ...)` |
+| `nombre_de_cartes()` | renvoie le nombre de cartes qu'il lui reste | `len` |
+
+**À quoi sert `nombre_de_cartes()` :**
+- savoir si un joueur n'a plus de cartes (fin de partie) ;
+- savoir s'il a au moins 2 cartes pour faire une bataille (choix n°2) ;
+- savoir qui a le plus de cartes si on arrête la partie (choix n°3) ;
+- vérifier dans les tests que le total fait toujours 52 (piège n°2).
+
+**Pourquoi deux méthodes différentes (`recevoir_carte` et `ramasser`) alors que les deux ajoutent des cartes ?**
+- à la distribution, on peut ajouter au bout de la liste, puisque le paquet est déjà mélangé ;
+- les cartes gagnées doivent aller **sous** le tas, donc au **début** de la liste.
+  Si on les mettait au bout, le joueur rejouerait tout de suite les cartes qu'il vient de gagner,
+  et ce ne serait plus les règles de la bataille.
+
+> **À dire à l'oral :** « Remarquez bien que `recevoir_carte` et `ramasser` sont **deux méthodes différentes**,
+> alors que les deux ajoutent des cartes au tas du joueur. Ce n'est pas un doublon : `recevoir_carte` ajoute
+> au **dessus** (fin de la liste, avec `append`) pendant la distribution, et `ramasser` ajoute **en dessous**
+> (début de la liste, avec `insert(0, ...)`) pendant la partie. Si on avait utilisé une seule méthode avec `append`,
+> le joueur rejouerait tout de suite les cartes qu'il vient de gagner, et le jeu ne respecterait plus les règles. »
+
+**Choix n°8 : les noms des joueurs**
+
+- **Option A :** demander les noms au début de la partie avec `input()`.
+- **Option B :** des noms fixes, « Joueur 1 » et « Joueur 2 ».
+
+**Décision : option A, on demande les noms.**
+
+**Pourquoi :** c'est plus vivant, et l'utilisateur suit plus facilement la partie avec de vrais noms.
+
+**Détail important :** ce n'est **pas** la classe `Joueur` qui fait le `input()`.
+On demande le nom **avant**, puis on le donne au joueur quand on le crée : `Joueur("Mohamed")`.
+Comme ça, dans les tests, on peut créer des joueurs directement (`Joueur("Test1")`)
+sans que le programme s'arrête pour demander quelque chose au clavier.
+
+#### Classe `Jeu` (l'arbitre)
+
+**Rôle :** faire tourner la partie du début à la fin, en utilisant toutes les autres classes.
+
+**Attributs :**
+
+| Attribut | Explication |
+|---|---|
+| `joueur1`, `joueur2` | les deux objets `Joueur` |
+| `table` | liste des cartes posées pendant le tour en cours ; elles s'accumulent en cas de bataille (piège n°4) |
+| `numero_tour` | numéro du tour en cours, pour l'affichage (« Tour 12 ») |
+| `match_nul` | `True` si la partie s'est terminée par un match nul *(ajouté pendant la programmation, voir choix n°10)* |
+
+**Méthodes :**
+
+| Méthode | Ce qu'elle fait |
+|---|---|
+| création (`__init__`) | reçoit les deux noms, crée les deux joueurs et une table vide |
+| `preparer()` | crée le paquet → le mélange → le distribue (choix n°7) |
+| `jouer_tour()` | chaque joueur pose une carte, on compare, on gère les batailles, le gagnant ramasse la table |
+| `partie_terminee()` | renvoie `True` si un des joueurs n'a plus de cartes |
+| `afficher_gagnant()` | annonce le gagnant, ou match nul (choix n°3) |
+| `lancer()` | la boucle principale : prépare la partie, puis joue les tours un par un en demandant à chaque fois « Entrée pour continuer, q pour arrêter » |
+
+**Déroulement d'un tour (`jouer_tour`) :**
+
+```
+1. Chaque joueur joue sa carte du dessus → elles vont sur la table
+2. On compare les deux cartes :
+     - une est plus forte → son joueur ramasse toute la table → fin du tour
+     - égalité → BATAILLE :
+          a. on vérifie que chacun a au moins 2 cartes (choix n°2)
+          b. chacun pose 1 carte cachée + 1 carte visible sur la table
+          c. on compare les 2 cartes visibles → on recommence à l'étape 2
+3. La table est vidée pour le tour suivant
+```
+
+**Choix n°9 : comment coder « le joueur qui ne peut pas faire la bataille perd la partie » (choix n°2) ?**
+
+- **Option A :** ajouter un attribut spécial (par exemple `perdant`) qu'on remplit quand ça arrive.
+  Mais alors `partie_terminee()` et `afficher_gagnant()` doivent aussi vérifier cet attribut :
+  c'est un cas spécial de plus à gérer à plusieurs endroits.
+- **Option B :** l'adversaire **ramasse tout** : la table **et** les dernières cartes du joueur qui ne peut pas suivre.
+  Ce joueur se retrouve à **0 carte**, et c'est la règle normale (« un joueur n'a plus de cartes → l'autre gagne »)
+  qui termine la partie.
+
+**Décision : option B.**
+
+**Pourquoi :**
+- le résultat est exactement le même (le joueur perd la partie), mais **sans cas spécial** dans le code ;
+- **aucune carte ne disparaît** : le total reste toujours à 52 (piège n°2), donc le test de conservation marche toujours ;
+- toutes les fins de partie « par manque de cartes » passent par la même vérification : `partie_terminee()`.
+
+**Tous les cas de fin de partie, vérifiés un par un :**
+
+On a fait attention à ne pas oublier le cas **le plus simple** : un joueur pose sa **dernière carte**
+pendant un tour normal, et elle est **plus petite** que celle de l'adversaire. Il perd sa carte,
+il a 0 carte → la partie est finie. C'est pour ça qu'on vérifie `partie_terminee()` **après chaque tour**.
+
+| Situation | Ce qui se passe | Fin de partie ? |
+|---|---|---|
+| Un joueur pose sa dernière carte et elle est **plus petite** | il perd sa carte → 0 carte | **Oui**, l'adversaire gagne |
+| Un joueur pose sa dernière carte et elle est **plus forte** | il ramasse les 2 cartes → il en a 2 | Non, la partie continue |
+| Un joueur pose sa dernière carte et c'est une **égalité** | il a 0 carte, il ne peut pas faire la bataille → l'adversaire ramasse tout (choix n°9) | **Oui**, l'adversaire gagne |
+| Égalité et un joueur n'a plus qu'**1 carte** | il ne peut pas poser 2 cartes → l'adversaire ramasse tout, y compris sa dernière carte | **Oui**, l'adversaire gagne |
+| Égalité et **les deux** joueurs n'ont plus assez de cartes *(cas ajouté pendant la programmation, voir choix n°10)* | celui qui a le moins de cartes perd ; s'ils en ont autant → match nul | **Oui** |
+| Les joueurs tapent **q** | on arrête et on compare le nombre de cartes | **Oui** : le plus de cartes gagne, ou match nul (choix n°3) |
+
+## Étape 5 : Programmation bloc par bloc
+
+**Méthode :** on a écrit le programme **petit bloc par petit bloc**, en commençant par la classe
+la plus simple (`Carte`), dont toutes les autres dépendent. Pour chaque bloc : on lit le code,
+on comprend ce qu'il fait, on le colle, et on vérifie avant de passer au suivant.
+
+### Fichier `carte.py`
+
+**Bloc 1 : la classe `Carte` et `__init__`.**
+Crée une carte avec une couleur et une valeur, rangées dans les attributs `self.couleur` et `self.valeur`.
+Notion importante comprise : `self` désigne l'objet en train d'être créé ; le paramètre `couleur`
+disparaît à la fin de `__init__`, alors que l'attribut `self.couleur` reste dans la carte.
+
+**Bloc 2 : la méthode `__str__` (affichage).**
+Renvoie le nom lisible de la carte (`Dame de cœur`). Python l'appelle automatiquement lors d'un `print(carte)`.
+Des `if / elif` transforment 1, 11, 12, 13 en As, Valet, Dame, Roi ; `str()` transforme les autres valeurs
+en texte pour pouvoir les coller avec `+`.
+
+**Bloc 3 : la méthode `est_plus_forte_que`.**
+Renvoie `True` si la valeur de la carte est plus grande que celle de l'autre carte, sinon `False`.
+Une seule ligne : `return self.valeur > autre_carte.valeur` (la comparaison donne directement `True` ou `False`).
+Si aucune des deux cartes n'est plus forte que l'autre, c'est une égalité.
+
+### Ordre des fichiers
+
+Après `carte.py`, on a choisi d'écrire **`joueur.py` avant `paquet.py`**, parce que la méthode
+`distribuer` du paquet a besoin des joueurs pour leur donner les cartes.
+On code toujours **d'abord ce dont les autres ont besoin**.
+
+### Fichier `joueur.py`
+
+**Bloc 1 : `__init__`, `recevoir_carte` et `jouer_carte`.**
+Un joueur est créé avec un nom et un tas vide (`[]`). `recevoir_carte` ajoute une carte sur le dessus
+avec `append` (fin de la liste). `jouer_carte` utilise `pop()`, qui **retire et renvoie** la carte du dessus
+en une seule opération : c'est comme ça qu'on évite le piège n°1 (carte en double).
+
+**Bloc 2 : `ramasser` et `nombre_de_cartes`.**
+`ramasser` reçoit la liste des cartes gagnées et les place une par une **sous** le tas avec `insert(0, carte)`.
+Si la table contient `[A, B, C]`, le tas devient `[C, B, A, ...]` : comme on joue par la fin de la liste,
+le joueur rejouera plus tard A, puis B, puis C, dans l'ordre où elles ont été posées (ordre fixe, choix n°4).
+`nombre_de_cartes` renvoie `len(self.cartes)`.
+
+#### Un cas oublié, découvert pendant la programmation
+
+**En codant ce bloc** (la méthode `ramasser`, qui gère les cartes gagnées après un tour ou une bataille),
+je me suis posé une question : **et s'il n'y avait que des batailles à la suite ?**
+Par exemple, les deux joueurs posent 2 et 2, puis 6 et 6, puis 4 et 4… indéfiniment ?
+
+**Première analyse : ça ne peut pas être infini.**
+Pendant une suite de batailles, personne ne ramasse rien : les cartes s'accumulent sur la table.
+Chaque bataille coûte 2 cartes à chaque joueur (une cachée + une visible). Le nombre de cartes étant limité,
+un tas finit forcément par se vider. Avec 26 cartes au départ : 1 carte pour le premier coup,
+puis 2 par bataille → au maximum **12 batailles d'affilée**, ensuite le choix n°2 s'applique.
+
+**Mais ça nous a fait découvrir un nouveau cas :** dans cet exemple, les deux joueurs perdent leurs cartes
+**au même rythme**. Ils peuvent donc arriver à court de cartes **en même temps**.
+Or notre choix n°2 dit « le joueur qui n'a pas assez de cartes perd »… et là, **les deux** n'en ont pas assez.
+Sans rien prévoir, le code vérifierait sûrement le joueur 1 en premier et le ferait perdre **à chaque fois** :
+le programme ne planterait pas, mais ce serait **injuste**.
+
+**Choix n°10 : les deux joueurs n'ont plus assez de cartes pour la bataille en même temps**
+
+- **Option A :** celui qui a **le moins de cartes** perd ; s'ils en ont **autant**, c'est **match nul**.
+- **Option B :** ne pas gérer ce cas (très rare) et l'indiquer comme une limite connue du programme.
+
+**Décision : option A.**
+
+**Pourquoi :**
+- c'est **juste** : on ne fait pas perdre un joueur juste parce qu'il s'appelle « joueur 1 » ;
+- ça ne demande que quelques lignes en plus dans la classe `Jeu` ;
+- on a décidé de **le prendre en compte** même si c'est rare, parce qu'un programme doit savoir quoi faire
+  dans **tous** les cas, et pas seulement dans les cas courants.
+
+**Ce que ça nous a appris :** même après une conception soignée (étapes 2 à 4), on peut encore découvrir
+des cas oubliés **pendant la programmation**. Quand ça arrive, on s'arrête, on analyse, on décide,
+et on met à jour la conception.
+
+### Fichier `paquet.py`
+
+**Bloc 1 : imports et `__init__` (création des 52 cartes).**
+`import random` charge l'outil de hasard (pour mélanger) ; `from carte import Carte` va chercher
+la classe `Carte` dans `carte.py`, car le paquet **crée** des cartes (le joueur, lui, n'en crée jamais,
+donc il n'avait pas besoin de cet import). Deux boucles imbriquées : pour chaque couleur, pour chaque valeur
+→ 4 × 13 = 52 cartes sans doublon (piège n°6).
+**Petit piège Python rencontré :** `range(1, 14)` donne les nombres de 1 à **13**, car le dernier nombre
+n'est pas inclus. Avec `range(1, 13)`, il manquerait les Rois.
+
+**Bloc 2 : `melanger` et `distribuer`.**
+`melanger` utilise `random.shuffle(self.cartes)`, qui mélange la liste **directement** et ne renvoie rien
+(piège : écrire `self.cartes = random.shuffle(...)` viderait le paquet, car `shuffle` renvoie `None`).
+`distribuer` retire les cartes du paquet avec `pop()` et les donne une à une, à tour de rôle,
+grâce à la méthode `recevoir_carte` du joueur, jusqu'à ce que le paquet soit vide → 26 cartes chacun.
+**Interaction entre objets :** le paquet ne touche pas directement à la liste du joueur,
+il lui **demande** de recevoir la carte. Chaque classe gère ses propres données.
+
+### Fichier `jeu.py`
+
+La classe `Jeu` étant la plus grosse, on l'a découpée en 5 blocs :
+création et préparation → tour simple → bataille → manque de cartes → fin de partie et boucle principale.
+
+**Bloc 1 : imports, `__init__` et `preparer`.**
+Le jeu reçoit les deux **noms** et crée lui-même les deux joueurs, une table vide et un compteur de tours.
+`preparer` crée le paquet, le mélange, puis le distribue (choix n°7). Le paquet est une simple variable
+(sans `self.`) : une fois distribué, il est vide et ne sert plus.
+**Mise à jour de la conception :** on a ajouté l'attribut `match_nul` (au départ `False`), qui n'était pas prévu
+à l'étape 4. Il vient du choix n°10, découvert pendant la programmation.
+
+**Bloc 2 : `jouer_tour` (tour simple, sans égalité).**
+Le compteur de tours augmente et s'affiche. Chaque joueur joue sa carte du dessus, qui va sur la table
+(joueur 1 puis joueur 2 : ordre fixe, choix n°4). On compare avec `est_plus_forte_que`, on range le gagnant
+dans une variable `gagnant` (pour ne pas écrire deux fois le même code), il ramasse la table,
+puis on **vide la table** (`self.table = []`). Sans cette dernière ligne, les cartes seraient
+ramassées une deuxième fois au tour suivant → cartes en double, plus de 52 cartes (piège n°2).
+**Défaut volontaire et temporaire :** en cas d'égalité, c'est le joueur 2 qui gagne (on tombe dans le `else`).
+On a choisi d'écrire d'abord le tour simple, puis d'ajouter la bataille au bloc suivant, pour avancer par petites étapes.
+
+**Bloc 3 : la bataille (boucle `while` dans `jouer_tour`).**
+Insérée juste avant le `if` qui désigne le gagnant. Condition : « tant que la carte 1 n'est pas plus forte
+**et** que la carte 2 n'est pas plus forte », autrement dit tant qu'il y a égalité.
+On utilise un `while` et pas un `if`, pour pouvoir enchaîner **plusieurs batailles d'affilée** (piège n°4).
+Chaque joueur pose une carte cachée puis une carte visible ; les 4 cartes vont sur la table, qui s'accumule.
+`carte1` et `carte2` sont remplacées par les nouvelles cartes visibles : à la sortie de la boucle,
+le `if` du bloc 2 compare donc automatiquement les dernières cartes posées, sans rien changer à son code.
+**Manque volontaire :** ce bloc ne vérifie pas encore que les joueurs ont assez de cartes.
+Si un tas est vide, `pop()` provoque l'erreur `IndexError: pop from empty list` et le programme plante.
+On l'a laissé pour le bloc 4, pour bien montrer à quoi sert cette vérification.
+
+**Choix n°11 : est-ce qu'une bataille compte comme un nouveau tour ?**
+
+Question qu'on s'est posée en codant la bataille.
+
+- **Option A :** la bataille **fait partie du même tour**.
+- **Option B :** chaque bataille compte comme un tour à part.
+
+**Décision : option A, une bataille fait partie du même tour.**
+
+**Pourquoi :**
+- **un tour se termine quand quelqu'un ramasse les cartes** ; la bataille ne fait que départager
+  une égalité, personne n'a encore gagné tant qu'elle n'est pas finie ;
+- le sujet dit « jouer un tour et **déterminer son gagnant** » : chaque tour doit avoir **un** gagnant.
+  Avec l'option B, le tour de l'égalité n'aurait pas de gagnant ;
+- c'est plus simple à coder : un appel à `jouer_tour()` = un tour complet, du début jusqu'au ramassage.
+  Le compteur `numero_tour` n'augmente qu'une fois, en haut de la méthode, et la boucle de bataille
+  se trouve à l'intérieur de cette même méthode.
+
+**Bloc 4 : `manque_de_cartes` (choix n°2, 9 et 10 en code).**
+Nouvelle méthode qui répond à la question « est-ce qu'il manque des cartes à quelqu'un pour la bataille ? » :
+- les deux ont au moins 2 cartes → `False`, la bataille peut avoir lieu ;
+- ils ont autant de cartes (donc moins de 2 chacun) → match nul, `match_nul` passe à `True` → `True` ;
+- sinon, **celui qui a le moins de cartes perd** : il pose toutes ses dernières cartes sur la table,
+  l'adversaire ramasse tout, la table est vidée → `True`.
+
+**Remarque :** une seule règle (« celui qui a le moins de cartes perd ») couvre à la fois le choix n°2
+(un seul joueur à court) et le choix n°10 (les deux à court, mais pas autant).
+
+Elle est appelée **au début de la boucle de bataille**, avant de poser des cartes :
+`if self.manque_de_cartes(): return`. Le `return` fait sortir tout de suite de `jouer_tour`,
+car le ramassage a déjà été fait : sans lui, le code continuerait vers le `if gagnant` et ferait n'importe quoi.
+→ **Le plantage `IndexError: pop from empty list` du bloc 3 est corrigé.**
+
+**Bloc 5 : `partie_terminee`, `afficher_gagnant` et `lancer`.**
+- `partie_terminee` : la partie est finie s'il y a match nul **ou** si un joueur a 0 carte ;
+- `afficher_gagnant` : une seule règle, **le plus de cartes gagne** (autant → match nul),
+  qui marche pour toutes les fins de partie (0 carte, arrêt avec `q`, match nul du choix n°10) ;
+- `lancer` : prépare la partie, puis boucle `while` tant que la partie n'est pas finie.
+  Après chaque tour : affichage du nombre de cartes, puis `input()` « Entrée pour continuer, q pour arrêter ».
+  `break` fait sortir de la boucle si on tape `q`. On revérifie `partie_terminee()` avant de poser la question,
+  pour ne pas demander « continuer ? » alors que la partie vient de se terminer.
+
+### Fichier `main.py`
+
+Le point de départ du programme (pas de classe) : il demande les noms des deux joueurs avec `input()`
+(choix n°8), crée un `Jeu` avec ces noms et appelle `lancer()`.
+Les noms sont demandés ici, et pas dans `Joueur` ou `Jeu`, pour que les tests puissent créer
+un jeu sans rien taper au clavier.
+
+**Premier lancement : le jeu fonctionne.**
+
+#### Une remarque faite en jouant pour la première fois
+
+En lançant une partie et en tapant `q` tout de suite, le programme annonce **qu'un des joueurs a gagné**.
+
+**Explication :**
+1. le tour 1 se joue automatiquement, car la question « Entrée ou q ? » n'arrive qu'**après** un tour ;
+2. le gagnant de ce premier tour a 27 cartes, l'autre 25 ;
+3. en tapant `q`, on applique le choix n°3 : **celui qui a le plus de cartes gagne** → 27 contre 25, il « gagne ».
+
+Le code fait exactement ce qu'on lui a demandé : c'est **la règle** qui donne un résultat étrange
+(gagner une partie sur un seul tour).
+
+**Choix n°12 : que faire quand on arrête la partie très tôt ?**
+
+- **Option A :** garder la règle telle quelle (le plus de cartes gagne, même après un seul tour).
+- **Option B :** si on arrête la partie, il n'y a pas de gagnant (« partie abandonnée »).
+- **Option C :** imposer un nombre minimum de tours avant de pouvoir désigner un gagnant.
+
+**Décision : option A, on garde la règle.**
+
+**Pourquoi :**
+- la règle reste **simple et cohérente** : il n'y a qu'une seule façon de désigner le gagnant,
+  « le plus de cartes gagne », qui marche pour **toutes** les fins de partie ;
+- l'option C nous ramène au problème d'un nombre **arbitraire** (pourquoi 20 tours et pas 50 ?),
+  qu'on avait justement voulu éviter au choix n°3 ;
+- arrêter la partie est **un choix des joueurs** : s'ils arrêtent tôt, ils acceptent que le joueur
+  qui mène à ce moment-là soit déclaré gagnant.
+
+> **À dire à l'oral :** « En testant le jeu, j'ai remarqué que si on arrête la partie dès le premier tour,
+> un joueur est quand même déclaré gagnant, parce qu'il a 27 cartes contre 25. Ce n'est pas un bug :
+> le programme applique notre règle "le plus de cartes gagne". On a réfléchi à d'autres solutions
+> (pas de gagnant en cas d'abandon, ou un nombre minimum de tours), mais on a gardé cette règle
+> pour qu'elle reste simple et la même pour toutes les fins de partie. C'est une **limite connue**
+> de notre programme, et une amélioration possible serait de déclarer la partie "abandonnée" sans gagnant. »
+
+## Organisation : ajout de Trello et Git (16/12/2026)
+
+**Ce qu'on a fait :** une fois la programmation terminée, et avant de commencer les tests,
+on a mis en place deux outils de suivi :
+- un **dépôt Git**, publié sur **GitHub** : chaque étape du projet y est enregistrée par un *commit* (une sauvegarde
+  avec un message qui explique ce qui a été fait) ;
+- un **tableau Trello** : les tâches sont rangées en listes « À faire », « En cours », « Fait »,
+  et une liste « Blocages et solutions » reprend les problèmes rencontrés et la façon dont on les a réglés.
+
+**Pourquoi maintenant :** jusqu'ici, tout le suivi se trouvait dans ce journal. Mais le journal raconte
+le projet **après coup** ; Git et Trello montrent l'avancement **au fur et à mesure**, ce qui permet de voir
+l'organisation du travail d'un coup d'œil.
+
+**À savoir (honnêteté) :** comme les outils ont été ajoutés après la programmation, le travail des étapes 1 à 5
+a été enregistré dans Git le 16/12, en plusieurs commits dans l'ordre où il a été fait (journal, puis
+`carte.py`, `joueur.py`, `paquet.py`, `jeu.py`, `main.py`). Les dates de ces commits sont donc celles du 16/12,
+pas celles où le code a vraiment été écrit. À partir des tests, chaque bloc est enregistré au moment où il est fait.
+
+**Ce que ça nous a appris :** il aurait été mieux de créer le dépôt Git et le tableau Trello **dès le début**
+du projet. C'est une amélioration qu'on retient pour les prochains projets.
+
+## Étape 6 : Tests
+
+*(à compléter)*
+
+## Étape 7 : Bilan
+
+*(à compléter)*
