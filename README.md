@@ -12,6 +12,26 @@ pour jouer à **la bataille** dans la console avec un jeu de **52 cartes**.
 - **Tableau Trello :** *(lien à ajouter)*
 - **Historique Git :** l'onglet *Commits* de ce dépôt montre l'avancement étape par étape.
 
+## Problèmes repérés et solutions
+
+Les problèmes qu'on a anticipés ou rencontrés pendant le projet, et ce qu'on a décidé.
+Le détail de chacun est dans le journal (lien dans la dernière colonne).
+
+| Problème | Repéré quand ? | Solution | Détail |
+|---|---|---|---|
+| L'As est-il la carte la plus faible ou la plus forte ? (le sujet dit « de 1 à 13 ») | en lisant le sujet | l'As vaut 1 (choix n°1) | [voir](PROCESSUS.md#24-choix-n1--la-valeur-de-las) |
+| Égalité alors qu'un joueur n'a plus assez de cartes : le programme planterait | avant de coder | le joueur qui ne peut pas faire la bataille perd (choix n°2) | [voir](PROCESSUS.md#25-choix-n2--un-joueur-na-plus-assez-de-cartes-pendant-une-bataille) |
+| Une partie peut ne jamais se terminer (boucle infinie) | avant de coder | les joueurs peuvent arrêter avec `q` (choix n°3) | [voir](PROCESSUS.md#26-choix-n3--une-partie-qui-ne-se-termine-jamais) |
+| Mélanger les cartes ramassées rendrait les tests imprévisibles | avant de coder | ordre fixe des cartes ramassées (choix n°4) | [voir](PROCESSUS.md#27-choix-n4--lordre-des-cartes-ramassées) |
+| 6 pièges techniques : carte en double, total de 52, dessus du paquet, batailles en chaîne… | avant de coder | règles notées et vérifiées pendant les tests | [voir](PROCESSUS.md#étape-3--repérage-des-pièges-techniques) |
+| Il faut toujours mélanger avant de distribuer | pendant la conception | deux méthodes séparées, appelées dans l'ordre (choix n°7) | [voir](PROCESSUS.md#classe-paquet) |
+| « Et s'il n'y avait que des batailles à la suite ? » → les deux joueurs peuvent tomber à court **en même temps** | **pendant la programmation** | le moins de cartes perd, autant → match nul (choix n°10) | [voir](PROCESSUS.md#un-cas-oublié-découvert-pendant-la-programmation) |
+| `range(1, 13)` oublierait les Rois ; `random.shuffle` renvoie `None` | pendant la programmation | `range(1, 14)` ; appeler `random.shuffle(...)` seul | [voir](PROCESSUS.md#fichier-paquetpy) |
+| Plantage `IndexError: pop from empty list` pendant une bataille ; cartes en double si la table n'est pas vidée | pendant la programmation | méthode `manque_de_cartes()` ; vider la table après chaque ramassage | [voir](PROCESSUS.md#fichier-jeupy) |
+| En tapant `q` dès le 1er tour, un joueur est déclaré gagnant | en jouant | règle gardée volontairement, limite connue (choix n°12) | [voir](PROCESSUS.md#une-remarque-faite-en-jouant-pour-la-première-fois) |
+
+Les problèmes trouvés **grâce aux tests** sont notés à part, dans [`CORRECTIONS.md`](CORRECTIONS.md).
+
 ## Lancer une partie
 
 ```
