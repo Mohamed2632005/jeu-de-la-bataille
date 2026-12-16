@@ -839,6 +839,30 @@ n'est plus prévisible. Le test **compte** les cartes, il ne regarde pas leur or
 
 **Résultat : le test 6 passe du premier coup.** Aucune correction nécessaire.
 
+### 6.9 Tests 7 et 8 : nos propres règles (manque de cartes)
+
+Ces deux tests vérifient la méthode `manque_de_cartes()` (choix n°2, 9 et 10). Ces situations sont **très rares**
+dans une vraie partie : avant ces tests, on n'avait **jamais vu ce code tourner**. On les provoque exprès
+avec des cartes choisies à la main, toujours avec une **égalité** (7 contre 7) pour déclencher une bataille.
+
+**Test 7 : un seul joueur n'a pas assez de cartes**
+- **A :** Test1 n'a plus **aucune** carte après l'égalité → il perd, Test2 ramasse la table.
+- **B :** Test1 n'a plus qu'**une** carte → il ne peut pas en poser 2, il perd, et sa dernière carte part aussi chez Test2
+  (choix n°9 : l'adversaire ramasse tout, aucune carte ne disparaît).
+
+**Test 8 : les deux joueurs sont à court en même temps** (le cas découvert pendant la programmation, choix n°10)
+- **A :** il reste **1 carte à chacun** → match nul ;
+- **B :** il reste **0 carte à chacun** → match nul ;
+- **C :** les deux sont à court mais **pas autant** (0 contre 1) → celui qui en a le moins perd.
+
+**Résultat : les tests 7 et 8 passent du premier coup.** La règle « celui qui a le moins de cartes perd »
+couvre bien tous les cas.
+
+**Deux remarques en lisant le résultat du test 8 A :**
+1. en cas de match nul, **les cartes de la dernière égalité restent sur la table** (Test1 : 1, Test2 : 1, table : 2).
+   Aucune carte n'est perdue (le total fait bien 4), mais l'écran de fin n'en parle pas ;
+2. l'écran de fin affiche **« 1 cartes »**, avec un « s » en trop.
+
 ## Étape 7 : Bilan
 
 *(à compléter à la fin du projet)*

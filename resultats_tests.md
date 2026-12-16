@@ -16,5 +16,8 @@ Chaque test affiche le **résultat attendu** et le **résultat obtenu**, puis v�
 | 6 A | Fin de partie : début de partie (26 / 26) | terminée : False | terminée : False | ✅ |
 | 6 B | Fin de partie : un joueur perd sa dernière carte | Test1 : 0, Test2 : 3, terminée : True | Test1 : 0, Test2 : 3, terminée : True | ✅ |
 | 6 C | Fin de partie : un joueur gagne avec sa dernière carte | Test1 : 2, Test2 : 1, terminée : False | Test1 : 2, Test2 : 1, terminée : False | ✅ |
-| 7 | Un joueur n'a pas assez de cartes pour la bataille | *(à venir)* | | |
-| 8 | Les deux joueurs à court en même temps → match nul | *(à venir)* | | |
+| 7 A | Égalité, Test1 n'a plus aucune carte → il perd | Test1 : 0, Test2 : 4, table : 0, terminée : True, match nul : False | Test1 : 0, Test2 : 4, table : 0, terminée : True, match nul : False | ✅ |
+| 7 B | Égalité, Test1 n'a plus qu'une carte → il perd aussi sa dernière carte | Test1 : 0, Test2 : 5, table : 0, terminée : True | Test1 : 0, Test2 : 5, table : 0, terminée : True | ✅ |
+| 8 A | Égalité, 1 carte chacun (autant) → match nul | match nul : True, terminée : True, total : 4 | match nul : True, terminée : True, total : 4 (Test1 : 1, Test2 : 1, table : 2) | ✅ |
+| 8 B | Égalité, 0 carte chacun (autant) → match nul | match nul : True, terminée : True | match nul : True, terminée : True | ✅ |
+| 8 C | Égalité, les deux à court mais pas autant (0 contre 1) → le moins de cartes perd | Test1 : 0, Test2 : 3, match nul : False, terminée : True | Test1 : 0, Test2 : 3, match nul : False, terminée : True | ✅ |

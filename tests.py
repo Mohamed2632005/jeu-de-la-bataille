@@ -146,6 +146,83 @@ def test_6_fin_de_partie():
     print("  -> OK")
 
 
+def test_7_pas_assez_de_cartes_pour_la_bataille():
+    print("Test 7 : un joueur n'a pas assez de cartes pour la bataille")
+
+    # Partie A : égalité, Test1 n'a plus AUCUNE carte -> il perd, Test2 ramasse la table
+    jeu = Jeu("Test1", "Test2")
+    jeu.joueur1.cartes = [Carte("cœur", 7)]
+    jeu.joueur2.cartes = [Carte("pique", 4), Carte("pique", 9), Carte("pique", 7)]
+    jeu.jouer_tour()   # 7 contre 7 -> bataille, mais Test1 a 0 carte
+    print("  Attendu (A) : Test1 : 0, Test2 : 4, table : 0, terminée : True, match nul : False")
+    print(f"  Obtenu  (A) : Test1 : {jeu.joueur1.nombre_de_cartes()}, Test2 : {jeu.joueur2.nombre_de_cartes()}, "
+          f"table : {len(jeu.table)}, terminée : {jeu.partie_terminee()}, match nul : {jeu.match_nul}")
+    assert jeu.joueur1.nombre_de_cartes() == 0
+    assert jeu.joueur2.nombre_de_cartes() == 4
+    assert len(jeu.table) == 0
+    assert jeu.partie_terminee() == True
+    assert jeu.match_nul == False
+
+    # Partie B : égalité, Test1 n'a plus qu'UNE carte -> il perd aussi sa dernière carte
+    jeu = Jeu("Test1", "Test2")
+    jeu.afficher = False
+    jeu.joueur1.cartes = [Carte("cœur", 2), Carte("cœur", 7)]
+    jeu.joueur2.cartes = [Carte("pique", 4), Carte("pique", 9), Carte("pique", 7)]
+    jeu.jouer_tour()   # 7 contre 7 -> bataille, Test1 n'a qu'1 carte : elle part chez Test2
+    print("  Attendu (B) : Test1 : 0, Test2 : 5, table : 0, terminée : True")
+    print(f"  Obtenu  (B) : Test1 : {jeu.joueur1.nombre_de_cartes()}, Test2 : {jeu.joueur2.nombre_de_cartes()}, "
+          f"table : {len(jeu.table)}, terminée : {jeu.partie_terminee()}")
+    assert jeu.joueur1.nombre_de_cartes() == 0
+    assert jeu.joueur2.nombre_de_cartes() == 5
+    assert len(jeu.table) == 0
+    assert jeu.partie_terminee() == True
+    print("  -> OK")
+
+
+def test_8_les_deux_a_court():
+    print("Test 8 : les deux joueurs à court de cartes en même temps")
+
+    # Partie A : égalité, il reste 1 carte à chacun (autant) -> match nul
+    jeu = Jeu("Test1", "Test2")
+    jeu.joueur1.cartes = [Carte("cœur", 3), Carte("cœur", 7)]
+    jeu.joueur2.cartes = [Carte("pique", 5), Carte("pique", 7)]
+    jeu.jouer_tour()   # 7 contre 7 -> bataille impossible pour les deux
+    total = jeu.joueur1.nombre_de_cartes() + jeu.joueur2.nombre_de_cartes() + len(jeu.table)
+    print("  Attendu (A) : match nul : True, terminée : True, total des cartes : 4")
+    print(f"  Obtenu  (A) : match nul : {jeu.match_nul}, terminée : {jeu.partie_terminee()}, total des cartes : {total}"
+          f"  (Test1 : {jeu.joueur1.nombre_de_cartes()}, Test2 : {jeu.joueur2.nombre_de_cartes()}, table : {len(jeu.table)})")
+    assert jeu.match_nul == True
+    assert jeu.partie_terminee() == True
+    assert total == 4
+    jeu.afficher_gagnant()
+
+    # Partie B : égalité, il ne reste AUCUNE carte à personne (autant) -> match nul
+    jeu = Jeu("Test1", "Test2")
+    jeu.afficher = False
+    jeu.joueur1.cartes = [Carte("cœur", 7)]
+    jeu.joueur2.cartes = [Carte("pique", 7)]
+    jeu.jouer_tour()
+    print("  Attendu (B) : match nul : True, terminée : True")
+    print(f"  Obtenu  (B) : match nul : {jeu.match_nul}, terminée : {jeu.partie_terminee()}")
+    assert jeu.match_nul == True
+    assert jeu.partie_terminee() == True
+
+    # Partie C : les deux sont à court, mais pas autant (0 contre 1) -> celui qui en a le moins perd
+    jeu = Jeu("Test1", "Test2")
+    jeu.afficher = False
+    jeu.joueur1.cartes = [Carte("cœur", 7)]
+    jeu.joueur2.cartes = [Carte("pique", 2), Carte("pique", 7)]
+    jeu.jouer_tour()   # 7 contre 7 -> Test1 : 0 carte, Test2 : 1 carte -> Test1 perd
+    print("  Attendu (C) : Test1 : 0, Test2 : 3, match nul : False, terminée : True")
+    print(f"  Obtenu  (C) : Test1 : {jeu.joueur1.nombre_de_cartes()}, Test2 : {jeu.joueur2.nombre_de_cartes()}, "
+          f"match nul : {jeu.match_nul}, terminée : {jeu.partie_terminee()}")
+    assert jeu.joueur1.nombre_de_cartes() == 0
+    assert jeu.joueur2.nombre_de_cartes() == 3
+    assert jeu.match_nul == False
+    assert jeu.partie_terminee() == True
+    print("  -> OK")
+
+
 # ===== On lance les tests =====
 test_1_generation_du_paquet()
 test_2_distribution()
@@ -153,3 +230,5 @@ test_3_comparaison_de_2_cartes()
 test_4_egalite_bataille()
 test_5_conservation_des_cartes()
 test_6_fin_de_partie()
+test_7_pas_assez_de_cartes_pour_la_bataille()
+test_8_les_deux_a_court()
