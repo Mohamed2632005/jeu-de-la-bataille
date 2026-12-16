@@ -178,6 +178,10 @@ l'ordre change à chaque fois, et les parties qui tournent en boucle deviennent 
 **Amélioration possible plus tard :** passer à l'option B une fois que tout est testé et validé
 (ça ne demanderait qu'une ligne de code en plus).
 
+> **Mise à jour (16/12/2026, pendant les tests) : choix revu, on passe à l'option B.**
+> Le test 5 a montré qu'avec l'ordre fixe, **8 parties sur 10 ne se terminaient jamais** (plus de 1000 tours).
+> On mélange donc maintenant les cartes ramassées. Détails : `CORRECTIONS.md`, anomalie n°1.
+
 ---
 
 ## Étape 3 : Repérage des pièges techniques

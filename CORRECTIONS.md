@@ -27,9 +27,15 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
   déjà : avec un ordre fixe, les parties qui tournent en boucle sont beaucoup plus fréquentes. On ne pensait pas
   que ça toucherait **la plupart** des parties.
 - **Pourquoi on ne l'avait pas vu en jouant :** en jouant à la main, on tape `q` bien avant 1000 tours.
-- **Ce qu'on a changé :** *(décision en cours)*
-- **Après correction :** *(à venir)*
-- **Commit (avant / après) :** *(à venir)*
+- **Ce qu'on a changé :** on revient sur le choix n°4 et on prend l'**option B** : dans `joueur.py`, la méthode
+  `ramasser` **mélange les cartes gagnées** (`random.shuffle`) avant de les mettre sous le tas.
+  Une ligne ajoutée, plus `import random` en haut du fichier.
+- **Après correction :** test 5 relancé 10 fois → **les 10 parties se terminent** : 440, 240, 606, 216, 270, 654,
+  128, 278, 126, 224 tours. Les tests 1 à 4 passent toujours (ils comptent les cartes sans regarder leur ordre).
+- **Ce que ça nous a appris :** on avait choisi l'ordre fixe **pour rendre les tests plus faciles**, et c'est justement
+  **un test** qui a montré que ce choix cassait le jeu. Un choix fait pour une bonne raison peut avoir
+  des conséquences qu'on ne voit qu'en testant.
+- **Commit (avant / après) :** *(lien ajouté juste après le commit)*
 
 ## Anomalie n°2 : le test 5 affiche plus de 5 000 lignes
 

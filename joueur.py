@@ -1,3 +1,6 @@
+import random
+
+
 class Joueur:
 
     def __init__(self, nom):
@@ -11,6 +14,9 @@ class Joueur:
         return self.cartes.pop()
 
     def ramasser(self, cartes_gagnees):
+        # on mélange les cartes gagnées avant de les mettre sous le tas,
+        # sinon les parties tournent en rond (anomalie n°1, voir CORRECTIONS.md)
+        random.shuffle(cartes_gagnees)
         for carte in cartes_gagnees:
             self.cartes.insert(0, carte)
 
