@@ -87,8 +87,29 @@ def test_4_egalite_bataille():
     print("  -> OK")
 
 
+def test_5_conservation_des_cartes():
+    print("Test 5 : conservation du nombre total de cartes")
+    jeu = Jeu("Test1", "Test2")
+    jeu.preparer()
+
+    # on joue une partie entière, et on recompte les cartes après CHAQUE tour
+    # (limite de 1000 tours : ici personne ne peut taper q pour arrêter)
+    erreurs = 0
+    while not jeu.partie_terminee() and jeu.numero_tour < 1000:
+        jeu.jouer_tour()
+        total = jeu.joueur1.nombre_de_cartes() + jeu.joueur2.nombre_de_cartes() + len(jeu.table)
+        if total != 52:
+            erreurs = erreurs + 1
+
+    print("  Attendu : 52 cartes après chaque tour, 0 erreur")
+    print("  Obtenu  :", jeu.numero_tour, "tours joués,", erreurs, "erreur(s)")
+    assert erreurs == 0
+    print("  -> OK")
+
+
 # ===== On lance les tests =====
 test_1_generation_du_paquet()
 test_2_distribution()
 test_3_comparaison_de_2_cartes()
 test_4_egalite_bataille()
+test_5_conservation_des_cartes()

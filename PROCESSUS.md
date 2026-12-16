@@ -773,6 +773,45 @@ Le seul moyen d'être sûr que le programme les gère bien, c'est de les **provo
 
 **Résultat : les tests 3 et 4 passent du premier coup.** Aucune correction nécessaire.
 
+### 6.5 Un moment de doute : à quoi servent les tests ?
+
+Après 4 tests réussis du premier coup, je me suis demandé si les tests servaient vraiment à quelque chose :
+j'avais l'impression de vérifier des choses que je savais déjà. Ce qui m'intéressait, c'était plutôt de repérer
+des **anomalies**, comme celles trouvées pendant la programmation.
+
+On a donc **changé d'état d'esprit** pour la suite : au lieu d'écrire un test pour « confirmer que ça marche »,
+on écrit un test pour **essayer de casser le code**. (Ce qu'on en a retenu est noté dans le bilan, étape 7.)
+
+### 6.6 Test 5 : conservation du nombre total de cartes
+
+**Idée :** au lieu de vérifier le total sur un seul tour, on fait jouer **une partie entière automatiquement**
+et on recompte après **chaque tour** : cartes du joueur 1 + cartes du joueur 2 + cartes sur la table = 52.
+Si une carte se perd ou se duplique une seule fois, on le voit.
+
+**Une limite de 1000 tours dans le test :** au choix n°3, on avait refusé un nombre maximum de tours dans le jeu,
+parce que ce sont les joueurs qui décident d'arrêter avec `q`. Mais dans un test, **personne ne peut taper `q`** :
+sans limite, le test pourrait ne jamais s'arrêter. La limite existe donc **seulement dans le test**, pas dans le jeu.
+
+**Résultat :** 1000 tours joués, **0 erreur** : le total reste toujours à 52. Le test passe.
+
+**Mais le test a révélé deux anomalies** qu'on n'avait jamais vues en jouant :
+1. **la plupart des parties ne se terminent jamais** : en relançant le test 10 fois, 8 parties ont atteint
+   la limite de 1000 tours ;
+2. **le test affiche plus de 5 000 lignes**, parce que la classe `Jeu` affiche chaque tour.
+
+Les deux sont détaillées dans `CORRECTIONS.md` (anomalies n°1 et 2).
+
 ## Étape 7 : Bilan
 
-*(à compléter)*
+*(à compléter à la fin du projet)*
+
+### Ce que j'ai compris sur les tests
+
+Au début, je trouvais les tests inutiles, parce qu'ils passaient tous du premier coup : j'avais l'impression
+de vérifier des choses que je savais déjà. Puis j'ai compris que :
+- un test qui passe, c'est une **preuve** que le code marche, et pas seulement une impression ;
+- les tests servent aussi **plus tard** : si on modifie le code, il suffit de les relancer pour savoir
+  tout de suite si on a cassé quelque chose ;
+- les tests les plus utiles sont ceux qui **essaient de casser le code**, en provoquant des situations
+  qu'on ne rencontre presque jamais en jouant. C'est justement le test 5, écrit dans cet esprit, qui a révélé
+  **deux anomalies** que je n'avais pas vues en jouant à la main (voir `CORRECTIONS.md`).
