@@ -9,8 +9,9 @@ Chaque test affiche le **résultat attendu** et le **résultat obtenu**, puis v�
 |---|---|---|---|---|
 | 1 | Génération du paquet | 52 cartes, toutes différentes | 52 cartes, 52 différentes | ✅ |
 | 2 | Distribution | 26 cartes chacun, paquet vide (0) | 26 et 26 cartes, paquet : 0 | ✅ |
-| 3 | Comparaison de 2 cartes | *(à venir)* | | |
-| 4 | Égalité (bataille) | *(à venir)* | | |
+| 3 | Comparaison de 2 cartes | Dame > 7 : True, 7 > Dame : False, As > Roi : False | Dame > 7 : True, 7 > Dame : False, As > Roi : False | ✅ |
+| 4 A | Égalité : même valeur, couleur différente | 7 de cœur contre 7 de pique → égalité : True | égalité : True | ✅ |
+| 4 B | Égalité : une vraie bataille (cartes choisies à la main) | Test1 : 7 cartes, Test2 : 1 carte, table vide (0) | Test1 : 7 cartes, Test2 : 1 carte, table : 0 | ✅ |
 | 5 | Conservation du nombre total de cartes | *(à venir)* | | |
 | 6 | Détection de fin de partie | *(à venir)* | | |
 | 7 | Un joueur n'a pas assez de cartes pour la bataille | *(à venir)* | | |

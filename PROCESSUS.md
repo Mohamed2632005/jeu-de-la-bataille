@@ -752,6 +752,27 @@ Le seul moyen d'être sûr que le programme les gère bien, c'est de les **provo
 
 **Résultat : les deux tests passent du premier coup.** Aucune correction nécessaire.
 
+### 6.4 Tests 3 et 4 : comparaison de 2 cartes et égalité
+
+- **Test 3 :** on crée des cartes à la main et on appelle `est_plus_forte_que`. On vérifie une Dame contre un 7
+  dans les deux sens, et **l'As contre le Roi** : ce dernier cas vérifie le choix n°1 (l'As vaut 1, il est le plus faible).
+- **Test 4, partie A :** un 7 de cœur contre un 7 de pique. Aucune des deux n'est plus forte → égalité.
+  Ça vérifie que **seule la valeur compte, pas la couleur** (piège n°5).
+- **Test 4, partie B : une vraie bataille.** Dans une partie normale, le paquet est mélangé : impossible de savoir
+  à l'avance quand une bataille va arriver. On a donc **remplacé les tas des joueurs par 4 cartes choisies à la main**
+  pour **provoquer** une bataille, puis on a joué un seul tour :
+
+  ```
+  Test1 : [2, 10, 3, 7]     Test2 : [4, 5, 9, 7]     (le dessus = la fin de la liste)
+  7 contre 7     → égalité, BATAILLE
+  cachées 3 et 9, puis 10 contre 5 → Test1 gagne les 6 cartes de la table
+  Attendu : Test1 a 1 + 6 = 7 cartes, Test2 a 1 carte, la table est vide
+  ```
+
+  On a pu écrire ce résultat attendu **précis** grâce au choix n°4 (ordre fixe des cartes) : tout est prévisible.
+
+**Résultat : les tests 3 et 4 passent du premier coup.** Aucune correction nécessaire.
+
 ## Étape 7 : Bilan
 
 *(à compléter)*

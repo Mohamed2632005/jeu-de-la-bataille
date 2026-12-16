@@ -4,6 +4,8 @@
 
 from paquet import Paquet
 from joueur import Joueur
+from carte import Carte
+from jeu import Jeu
 
 
 def test_1_generation_du_paquet():
@@ -40,6 +42,53 @@ def test_2_distribution():
     print("  -> OK")
 
 
+def test_3_comparaison_de_2_cartes():
+    print("Test 3 : comparaison de 2 cartes")
+    dame = Carte("cœur", 12)
+    sept = Carte("pique", 7)
+    as_trefle = Carte("trèfle", 1)
+    roi = Carte("carreau", 13)
+
+    print("  Attendu : Dame > 7 : True, 7 > Dame : False, As > Roi : False")
+    print(f"  Obtenu  : Dame > 7 : {dame.est_plus_forte_que(sept)}, "
+          f"7 > Dame : {sept.est_plus_forte_que(dame)}, "
+          f"As > Roi : {as_trefle.est_plus_forte_que(roi)}")
+    assert dame.est_plus_forte_que(sept) == True
+    assert sept.est_plus_forte_que(dame) == False
+    assert as_trefle.est_plus_forte_que(roi) == False
+    print("  -> OK")
+
+
+def test_4_egalite_bataille():
+    print("Test 4 : égalité (bataille)")
+
+    # Partie A : même valeur, couleur différente -> aucune des deux n'est plus forte
+    sept_coeur = Carte("cœur", 7)
+    sept_pique = Carte("pique", 7)
+    egalite = not sept_coeur.est_plus_forte_que(sept_pique) and not sept_pique.est_plus_forte_que(sept_coeur)
+    print("  Attendu (A) : 7 de cœur contre 7 de pique -> égalité : True")
+    print(f"  Obtenu  (A) : égalité : {egalite}")
+    assert egalite == True
+
+    # Partie B : une vraie bataille avec des cartes choisies à la main
+    # rappel : le dessus du paquet = la FIN de la liste
+    jeu = Jeu("Test1", "Test2")
+    jeu.joueur1.cartes = [Carte("cœur", 2), Carte("cœur", 10), Carte("cœur", 3), Carte("cœur", 7)]
+    jeu.joueur2.cartes = [Carte("pique", 4), Carte("pique", 5), Carte("pique", 9), Carte("pique", 7)]
+    # 7 contre 7 -> bataille : cachées 3 et 9, puis 10 contre 5 -> Test1 gagne les 6 cartes
+    jeu.jouer_tour()
+
+    print("  Attendu (B) : Test1 : 7 cartes, Test2 : 1 carte, table vide (0)")
+    print("  Obtenu  (B) : Test1 :", jeu.joueur1.nombre_de_cartes(), "cartes, Test2 :",
+          jeu.joueur2.nombre_de_cartes(), "carte, table :", len(jeu.table))
+    assert jeu.joueur1.nombre_de_cartes() == 7
+    assert jeu.joueur2.nombre_de_cartes() == 1
+    assert len(jeu.table) == 0
+    print("  -> OK")
+
+
 # ===== On lance les tests =====
 test_1_generation_du_paquet()
 test_2_distribution()
+test_3_comparaison_de_2_cartes()
+test_4_egalite_bataille()
