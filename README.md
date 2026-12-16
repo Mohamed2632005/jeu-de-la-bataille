@@ -83,4 +83,4 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 
 **Rendu**
 - [x] Archive ZIP (conception + fichiers Python + résultats des tests)
-- [ ] Préparer l'oral
+- [x] Préparer l'oral (fiche de révision : le projet, les 12 choix, les classes, les tests, les anomalies, le bilan)
