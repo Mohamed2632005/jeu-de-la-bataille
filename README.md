@@ -62,7 +62,7 @@ appuyer sur **Entrée** pour jouer le tour suivant, ou taper **q** pour arrêter
 - [x] Étape 3 : repérage des pièges techniques
 - [x] Étape 4 : conception orientée objet
 - [x] Étape 5 : programmation (le jeu fonctionne)
-- [ ] Étape 6 : tests (8 tests prévus) et résultats
+- [x] Étape 6 : 8 tests, tous réussis ; 4 anomalies trouvées et corrigées (voir `CORRECTIONS.md`)
 - [ ] Document de conception (`conception.md`)
 - [ ] Étape 7 : bilan
 - [ ] Archive ZIP du rendu

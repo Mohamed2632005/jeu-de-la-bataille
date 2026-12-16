@@ -88,7 +88,7 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
   (le compteur affiché après chaque tour). Une méthode plutôt que des `if` partout : la règle est écrite **une seule fois**.
 - **Après correction :** le test 8 A affiche « Test1 : 1 carte ». Une vraie partie affiche toujours « 25 cartes ».
   Les 8 tests passent toujours.
-- **Commit (avant / après) :** *(lien ajouté juste après le commit)*
+- **Commit (avant / après) :** https://github.com/Mohamed2632005/jeu-de-la-bataille/commit/8a742fe
 
 <!--
 Modèle à recopier pour chaque correction :
