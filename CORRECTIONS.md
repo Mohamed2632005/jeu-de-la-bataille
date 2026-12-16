@@ -35,7 +35,7 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
 - **Ce que ça nous a appris :** on avait choisi l'ordre fixe **pour rendre les tests plus faciles**, et c'est justement
   **un test** qui a montré que ce choix cassait le jeu. Un choix fait pour une bonne raison peut avoir
   des conséquences qu'on ne voit qu'en testant.
-- **Commit (avant / après) :** *(lien ajouté juste après le commit)*
+- **Commit (avant / après) :** https://github.com/Mohamed2632005/jeu-de-la-bataille/commit/ffe0936
 
 ## Anomalie n°2 : le test 5 affiche plus de 5 000 lignes
 
@@ -47,9 +47,15 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
 - **Résultat obtenu (avant correction) :** 5 099 lignes.
 - **Pourquoi ça arrivait :** la classe `Jeu` fait deux choses à la fois : elle **fait tourner la partie** et elle **l'affiche**.
   Pour jouer, c'est bien ; pour tester, on ne peut pas faire tourner la partie sans tout afficher.
-- **Ce qu'on a changé :** *(décision en cours)*
-- **Après correction :** *(à venir)*
-- **Commit (avant / après) :** *(à venir)*
+- **Ce qu'on a changé :** dans `jeu.py`, nouvel attribut **`afficher`** (à `True` par défaut, dans `__init__`).
+  Chaque `print` de `jouer_tour` et de `manque_de_cartes` est maintenant précédé de `if self.afficher:`.
+  Dans le test 5, on écrit `jeu.afficher = False` avant de lancer la partie.
+- **Après correction :** les tests affichent **30 lignes** au lieu de 5 099, et les 5 tests passent toujours.
+  Le test 4 garde l'affichage (on voit la bataille se dérouler). Le jeu (`main.py`) affiche toujours chaque tour normalement.
+- **Ce que ça nous a appris :** une classe qui **calcule** et **affiche** en même temps est plus difficile à tester.
+  Une solution plus avancée serait de séparer complètement le calcul et l'affichage ; l'attribut `afficher`
+  est une version simple de cette idée.
+- **Commit (avant / après) :** *(lien ajouté juste après le commit)*
 
 <!--
 Modèle à recopier pour chaque correction :

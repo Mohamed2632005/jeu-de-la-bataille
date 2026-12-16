@@ -10,6 +10,8 @@ class Jeu:
         self.table = []
         self.numero_tour = 0
         self.match_nul = False
+        # True : on affiche chaque tour (pour jouer) ; False : on n'affiche rien (pour les tests)
+        self.afficher = True
 
     #on met en place les cartes aux joueurs
     def preparer(self):
@@ -20,18 +22,21 @@ class Jeu:
     #la partie qui gere un tour
     def jouer_tour(self):
         self.numero_tour = self.numero_tour + 1
-        print()
-        print(" Tour n°", self.numero_tour)
+        if self.afficher:
+            print()
+            print(" Tour n°", self.numero_tour)
 
         carte1 = self.joueur1.jouer_carte()
         carte2 = self.joueur2.jouer_carte()
         self.table.append(carte1)
         self.table.append(carte2)
-        print(self.joueur1.nom, "joue", carte1)
-        print(self.joueur2.nom, "joue", carte2)
+        if self.afficher:
+            print(self.joueur1.nom, "joue", carte1)
+            print(self.joueur2.nom, "joue", carte2)
 
         while not carte1.est_plus_forte_que(carte2) and not carte2.est_plus_forte_que(carte1):
-            print("Égalité ! BATAILLE !")
+            if self.afficher:
+                print("Égalité ! BATAILLE !")
             if self.manque_de_cartes():
                 return
             cachee1 = self.joueur1.jouer_carte()
@@ -42,15 +47,17 @@ class Jeu:
             self.table.append(cachee2)
             self.table.append(carte1)
             self.table.append(carte2)
-            print(self.joueur1.nom, "pose une carte cachée, puis", carte1)
-            print(self.joueur2.nom, "pose une carte cachée, puis", carte2)
+            if self.afficher:
+                print(self.joueur1.nom, "pose une carte cachée, puis", carte1)
+                print(self.joueur2.nom, "pose une carte cachée, puis", carte2)
 
         if carte1.est_plus_forte_que(carte2):
             gagnant = self.joueur1
         else:
             gagnant = self.joueur2
 
-        print(gagnant.nom, "remporte", len(self.table), "cartes")
+        if self.afficher:
+            print(gagnant.nom, "remporte", len(self.table), "cartes")
         gagnant.ramasser(self.table)
         self.table = []
 
@@ -63,7 +70,8 @@ class Jeu:
             return False
 
         if nb1 == nb2:
-            print("Aucun joueur n'a assez de cartes pour la bataille : match nul !")
+            if self.afficher:
+                print("Aucun joueur n'a assez de cartes pour la bataille : match nul !")
             self.match_nul = True
             return True
 
@@ -74,11 +82,13 @@ class Jeu:
             perdant = self.joueur2
             gagnant = self.joueur1
 
-        print(perdant.nom, "n'a pas assez de cartes pour la bataille !")
+        if self.afficher:
+            print(perdant.nom, "n'a pas assez de cartes pour la bataille !")
         while perdant.nombre_de_cartes() > 0:
             self.table.append(perdant.jouer_carte())
 
-        print(gagnant.nom, "remporte", len(self.table), "cartes")
+        if self.afficher:
+            print(gagnant.nom, "remporte", len(self.table), "cartes")
         gagnant.ramasser(self.table)
         self.table = []
         return True

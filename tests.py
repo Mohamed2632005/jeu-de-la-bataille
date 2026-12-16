@@ -90,6 +90,7 @@ def test_4_egalite_bataille():
 def test_5_conservation_des_cartes():
     print("Test 5 : conservation du nombre total de cartes")
     jeu = Jeu("Test1", "Test2")
+    jeu.afficher = False   # sinon le test affiche des milliers de lignes (anomalie n°2)
     jeu.preparer()
 
     # on joue une partie entière, et on recompte les cartes après CHAQUE tour

@@ -432,6 +432,7 @@ sans que le programme s'arrête pour demander quelque chose au clavier.
 | `table` | liste des cartes posées pendant le tour en cours ; elles s'accumulent en cas de bataille (piège n°4) |
 | `numero_tour` | numéro du tour en cours, pour l'affichage (« Tour 12 ») |
 | `match_nul` | `True` si la partie s'est terminée par un match nul *(ajouté pendant la programmation, voir choix n°10)* |
+| `afficher` | `True` : on affiche chaque tour (pour jouer) ; `False` : rien n'est affiché (pour les tests) *(ajouté pendant les tests, voir `CORRECTIONS.md`, anomalie n°2)* |
 
 **Méthodes :**
 
@@ -804,6 +805,23 @@ sans limite, le test pourrait ne jamais s'arrêter. La limite existe donc **seul
 2. **le test affiche plus de 5 000 lignes**, parce que la classe `Jeu` affiche chaque tour.
 
 Les deux sont détaillées dans `CORRECTIONS.md` (anomalies n°1 et 2).
+
+### 6.7 Les deux corrections
+
+Comme prévu dans notre méthode, on a **noté les anomalies avant de corriger**, puis chaque correction
+a été enregistrée dans **son propre commit**, pour qu'on puisse comparer l'avant et l'après sur GitHub.
+
+1. **Parties sans fin → on mélange les cartes ramassées** (`joueur.py`, méthode `ramasser`).
+   On revient donc sur le choix n°4. Après correction, le test 5 relancé 10 fois : **les 10 parties se terminent**,
+   entre 126 et 654 tours.
+2. **5 099 lignes affichées → attribut `afficher` dans `Jeu`** (`True` pour jouer, `False` dans le test 5).
+   Après correction : **30 lignes** pour l'ensemble des tests.
+
+Après les deux corrections, **les tests 1 à 5 passent toujours**. C'est l'intérêt d'avoir des tests :
+on a modifié deux fichiers, et on a pu vérifier en une seconde qu'on n'avait rien cassé.
+
+**Mise à jour de la conception :** la classe `Jeu` a un attribut de plus, `afficher`, et la méthode `ramasser`
+de `Joueur` mélange maintenant les cartes.
 
 ## Étape 7 : Bilan
 
