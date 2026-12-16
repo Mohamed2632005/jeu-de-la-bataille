@@ -1,4 +1,4 @@
-# Registre des corrections
+﻿# Registre des corrections
 
 Ce fichier garde une trace de **chaque correction** faite dans le code après sa première version,
 en particulier les problèmes **découverts grâce aux tests**.
@@ -55,7 +55,7 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
 - **Ce que ça nous a appris :** une classe qui **calcule** et **affiche** en même temps est plus difficile à tester.
   Une solution plus avancée serait de séparer complètement le calcul et l'affichage ; l'attribut `afficher`
   est une version simple de cette idée.
-- **Commit (avant / après) :** *(lien ajouté juste après le commit)*
+- **Commit (avant / après) :** https://github.com/Mohamed2632005/jeu-de-la-bataille/commit/1a26c8d
 
 <!--
 Modèle à recopier pour chaque correction :
