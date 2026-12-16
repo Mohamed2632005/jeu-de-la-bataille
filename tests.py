@@ -108,9 +108,48 @@ def test_5_conservation_des_cartes():
     print("  -> OK")
 
 
+def test_6_fin_de_partie():
+    print("Test 6 : détection de fin de partie")
+
+    # Partie A : au début, les deux joueurs ont 26 cartes -> la partie n'est pas finie
+    jeu = Jeu("Test1", "Test2")
+    jeu.preparer()
+    print("  Attendu (A) : début de partie (26 / 26) -> terminée : False")
+    print(f"  Obtenu  (A) : terminée : {jeu.partie_terminee()}")
+    assert jeu.partie_terminee() == False
+
+    # Partie B : Test1 pose sa dernière carte et elle est plus PETITE -> la partie est finie
+    jeu = Jeu("Test1", "Test2")
+    jeu.afficher = False
+    jeu.joueur1.cartes = [Carte("cœur", 3)]
+    jeu.joueur2.cartes = [Carte("pique", 4), Carte("pique", 9)]
+    jeu.jouer_tour()   # 3 contre 9 -> Test2 gagne
+    print("  Attendu (B) : dernière carte perdue -> Test1 : 0, Test2 : 3, terminée : True")
+    print(f"  Obtenu  (B) : Test1 : {jeu.joueur1.nombre_de_cartes()}, "
+          f"Test2 : {jeu.joueur2.nombre_de_cartes()}, terminée : {jeu.partie_terminee()}")
+    assert jeu.joueur1.nombre_de_cartes() == 0
+    assert jeu.joueur2.nombre_de_cartes() == 3
+    assert jeu.partie_terminee() == True
+
+    # Partie C : Test1 pose sa dernière carte et elle est plus FORTE -> la partie continue
+    jeu = Jeu("Test1", "Test2")
+    jeu.afficher = False
+    jeu.joueur1.cartes = [Carte("cœur", 13)]
+    jeu.joueur2.cartes = [Carte("pique", 4), Carte("pique", 9)]
+    jeu.jouer_tour()   # Roi contre 9 -> Test1 gagne
+    print("  Attendu (C) : dernière carte gagnante -> Test1 : 2, Test2 : 1, terminée : False")
+    print(f"  Obtenu  (C) : Test1 : {jeu.joueur1.nombre_de_cartes()}, "
+          f"Test2 : {jeu.joueur2.nombre_de_cartes()}, terminée : {jeu.partie_terminee()}")
+    assert jeu.joueur1.nombre_de_cartes() == 2
+    assert jeu.joueur2.nombre_de_cartes() == 1
+    assert jeu.partie_terminee() == False
+    print("  -> OK")
+
+
 # ===== On lance les tests =====
 test_1_generation_du_paquet()
 test_2_distribution()
 test_3_comparaison_de_2_cartes()
 test_4_egalite_bataille()
 test_5_conservation_des_cartes()
+test_6_fin_de_partie()

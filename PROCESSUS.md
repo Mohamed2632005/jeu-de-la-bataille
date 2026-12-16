@@ -823,6 +823,22 @@ on a modifié deux fichiers, et on a pu vérifier en une seconde qu'on n'avait r
 **Mise à jour de la conception :** la classe `Jeu` a un attribut de plus, `afficher`, et la méthode `ramasser`
 de `Joueur` mélange maintenant les cartes.
 
+### 6.8 Test 6 : détection de fin de partie
+
+On teste la méthode `partie_terminee()` dans trois situations, en reprenant le tableau
+« Tous les cas de fin de partie » de l'étape 4 :
+- **A : début de partie** (26 cartes chacun) → la partie ne doit **pas** être finie ;
+- **B : un joueur pose sa dernière carte et elle est plus petite** (3 contre 9) → il a 0 carte, la partie **est** finie.
+  C'est le cas « le plus simple » qu'on avait fait attention à ne pas oublier pendant la conception ;
+- **C : un joueur pose sa dernière carte et elle est plus forte** (Roi contre 9) → il ramasse 2 cartes,
+  la partie **continue**. Ce cas est là pour **essayer de piéger le code** : le joueur a joué sa dernière carte,
+  mais il ne doit pas perdre pour autant.
+
+**Attention au mélange :** depuis la correction n°1, les cartes ramassées sont mélangées, donc leur ordre
+n'est plus prévisible. Le test **compte** les cartes, il ne regarde pas leur ordre.
+
+**Résultat : le test 6 passe du premier coup.** Aucune correction nécessaire.
+
 ## Étape 7 : Bilan
 
 *(à compléter à la fin du projet)*
