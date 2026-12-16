@@ -1,0 +1,7 @@
+# Fichiers générés automatiquement par Python
+__pycache__/
+*.pyc
+
+# Fichiers de travail personnels (pas à rendre)
+CLAUDE.md
+.claude/
