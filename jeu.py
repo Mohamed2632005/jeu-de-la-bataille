@@ -107,6 +107,9 @@ class Jeu:
         print("===== FIN DE LA PARTIE =====")
         print(self.joueur1.nom, ":", nb1, "cartes")
         print(self.joueur2.nom, ":", nb2, "cartes")
+        # en cas de match nul, les cartes de la dernière égalité restent sur la table (anomalie n°3)
+        if len(self.table) > 0:
+            print("Cartes restées sur la table :", len(self.table))
         if nb1 == nb2:
             print("Match nul !")
         elif nb1 > nb2:

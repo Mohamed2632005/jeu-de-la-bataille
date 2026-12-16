@@ -57,6 +57,23 @@ supprimées (avant) et en **vert** les lignes ajoutées (après).
   est une version simple de cette idée.
 - **Commit (avant / après) :** https://github.com/Mohamed2632005/jeu-de-la-bataille/commit/1a26c8d
 
+## Anomalie n°3 : en cas de match nul, des cartes restent sur la table sans être affichées
+
+- **Date :** 16/12/2026
+- **Découvert par :** test n°8 (partie A : égalité avec 1 carte chacun → match nul)
+- **Le problème :** quand le match nul est déclaré (choix n°10), les cartes de la dernière égalité restent
+  sur la table. Aucune carte n'est perdue (le total est bon), mais l'écran de fin n'affiche que les cartes des joueurs.
+- **Résultat attendu :** l'écran de fin permet de retrouver toutes les cartes.
+- **Résultat obtenu (avant correction) :** « Test1 : 1 cartes / Test2 : 1 cartes / Match nul ! » alors que 2 cartes
+  sont encore sur la table. Dans une vraie partie, après une longue série de batailles, il pourrait y en avoir
+  **jusqu'à 50** : l'écran donnerait l'impression que des cartes ont disparu.
+- **Pourquoi ça arrivait :** dans `manque_de_cartes()`, en cas de match nul, personne ne ramasse la table
+  (c'est logique : il n'y a pas de gagnant), mais `afficher_gagnant()` ne regardait pas la table.
+- **Ce qu'on a changé :** dans `jeu.py`, `afficher_gagnant()` affiche « Cartes restées sur la table : … »,
+  **seulement s'il y en a** (`if len(self.table) > 0`). On n'a pas changé la règle du match nul.
+- **Après correction :** le test 8 A affiche « Cartes restées sur la table : 2 ». Les 8 tests passent toujours.
+- **Commit (avant / après) :** *(lien ajouté juste après le commit)*
+
 <!--
 Modèle à recopier pour chaque correction :
 
